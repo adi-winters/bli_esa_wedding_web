@@ -1,50 +1,31 @@
 (() => {
-  const button = document.getElementById('copy-bank-button');
-  const accountNumber = document.querySelector('.bank-card strong')?.textContent.trim();
+  document.querySelectorAll('.bank-account .copy-bank-button').forEach((button) => {
+    const accountNumber = button.closest('.bank-account')?.querySelector('strong')?.textContent.trim();
+    if (!/^\d{6,20}$/.test(accountNumber || '')) return;
 
-  if (!button || !accountNumber) return;
+    const originalLabel = button.textContent;
+    let resetTimer;
+    button.setAttribute('aria-live', 'polite');
 
-  const originalLabel = button.textContent;
-  let resetTimer;
+    button.addEventListener('click', async () => {
+      window.clearTimeout(resetTimer);
+      button.disabled = true;
 
-  const fallbackCopy = (text) => {
-    const field = document.createElement('textarea');
-    field.value = text;
-    field.setAttribute('readonly', '');
-    field.style.position = 'fixed';
-    field.style.opacity = '0';
-    document.body.appendChild(field);
-    field.select();
+      try {
+        if (!window.isSecureContext || !navigator.clipboard?.writeText) {
+          throw new Error('Clipboard API unavailable');
+        }
 
-    let copied = false;
-    try {
-      copied = document.execCommand('copy');
-    } catch {
-      copied = false;
-    }
-
-    field.remove();
-    return copied;
-  };
-
-  button.addEventListener('click', async () => {
-    let copied = false;
-
-    try {
-      if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(accountNumber);
-        copied = true;
+        button.textContent = 'Tersalin!';
+      } catch {
+        button.textContent = window.isSecureContext ? 'Gagal menyalin' : 'Perlu HTTPS';
+      } finally {
+        resetTimer = window.setTimeout(() => {
+          button.textContent = originalLabel;
+          button.disabled = false;
+        }, 1800);
       }
-    } catch {
-      copied = false;
-    }
-
-    if (!copied) copied = fallbackCopy(accountNumber);
-
-    button.textContent = copied ? 'Tersalin!' : 'Gagal menyalin';
-    window.clearTimeout(resetTimer);
-    resetTimer = window.setTimeout(() => {
-      button.textContent = originalLabel;
-    }, 1800);
+    });
   });
 })();
