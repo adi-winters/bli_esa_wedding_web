@@ -10,16 +10,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=open-invitation-5">
 </head>
-<body>
+<body class="invitation-locked">
+  <section class="welcome-gate" id="welcome-gate" aria-labelledby="welcome-title">
+    <img class="welcome-photo" alt="" aria-hidden="true">
+    <div class="welcome-content">
+      <p class="welcome-eyebrow">Undangan Pawiwahan</p>
+      <h1 class="welcome-title" id="welcome-title">Pawiwahan</h1>
+      <p class="welcome-names">ESA <span>&amp;</span> MIRAH</p>
+      <button class="welcome-button" id="open-invitation" type="button">Buka Undangan</button>
+    </div>
+  </section>
+
   <main class="invitation">
 
     <section class="invite-section cover-section" aria-labelledby="cover-title">
       <img class="cover-photo" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2400&q=90" alt="Pasangan pengantin di hari pernikahan" fetchpriority="high">
       <div class="cover-content text-center">
-        <p class="eyebrow light-eyebrow">PAWIWAHAN</p>
-        <h1 id="cover-title" class="cover-names" >ESA <span>&amp;</span> MIRAH</h1>
+        <p class="eyebrow">Pawiwahan</p>
+        <h1 id="cover-title" class="cover-names">ESA <span>&amp;</span> MIRAH</h1>
         <div class="cover-invitation">
           <p>Yth. Bapak/ Ibu/ Saudara/ i</p>
           <p class="cover-invitation name-invitator">Adi</p>
@@ -77,7 +87,7 @@
     <section class="invite-section verse-section" aria-labelledby="verse-title">
       <div class="section-container container">
         <h2 id="verse-title" class="visually-hidden">Doa dan galeri foto</h2>
-        <blockquote class="verse">“Ihaiva stam ma vi yaustam,<br>Visvam ayur vyasnutam.<br>Krindantau putrair naptrbhih,<br>Modamanau sve grhe.”</blockquote>
+        <blockquote class="verse">“Ihaiva staṃ mā vi yauṣṭam,<br>Viśvam āyur vy aśnutam.<br>Krīḍantau putrair napṛbhir,<br>Modamānau sve dame.”</blockquote>
         <p class="verse-source">(Rgveda X.85.42)</p>
         <p class="opening-copy translation"><strong>Artinya:</strong><br>“Wahai pasangan suami-isteri, semoga kalian tetap bersatu dan tidak pernah terpisahkan. Semoga kalian mencapai hidup penuh kebahagiaan, tinggal di rumah yang penuh kegembiraan bersama seluruh keturunanmu.”</p>
         <h3 class="gallery-title">Galeri Foto</h3>
@@ -103,9 +113,16 @@
         <h2 id="envelope-title" class="section-title">Amplop Digital</h2>
         <p class="opening-copy">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Jika memberi adalah ungkapan tanda terima kasih, Anda dapat mengirimkannya melalui nomor rekening berikut:</p>
         <div class="bank-card">
-          <span>BCA / I Putu Esa Pratama</span>
-          <strong>1234567890</strong>
-          <button class="maps-button copy-bank-button" id="copy-bank-button" type="button">Salin Nomor Rekening</button>
+          <div class="bank-account">
+            <span>BCA / I Putu Esa Pratama</span>
+            <strong>1420926011</strong>
+            <button class="maps-button copy-bank-button" type="button">Salin Nomor Rekening</button>
+          </div>
+          <div class="bank-account">
+            <span>BPD BALI / I Gusti Agung Mirah Prananingrum</span>
+            <strong>0360202163606</strong>
+            <button class="maps-button copy-bank-button" type="button">Salin Nomor Rekening</button>
+          </div>
           <hr class="bank-underline">
         </div>
         <img class="bank-picture" src="Picture2.png" alt="" aria-hidden="true">
@@ -147,11 +164,16 @@
       'photo-1523438885200-e635ba2c371e'
     ];
     const randomWeddingPhoto = (width) => `https://images.unsplash.com/${weddingPhotos[Math.floor(Math.random() * weddingPhotos.length)]}?auto=format&fit=crop&w=${width}&q=90`;
+    const coverImage = randomWeddingPhoto(2400);
     document.querySelectorAll('.cover-photo, .closing-photo, .couple-background').forEach((photo) => photo.src = randomWeddingPhoto(2400));
+    document.querySelector('.welcome-photo').src = coverImage;
+    document.querySelector('.cover-photo').src = coverImage;
     document.querySelectorAll('.random-photo').forEach((photo) => photo.src = randomWeddingPhoto(900));
+
   </script>
-  <script src="playmusic.js"></script>
+  <script src="animate.js?v=gallery-fly-in-15"></script>
+  <script src="playmusic.js?v=open-invitation-3"></script>
   <script src="lightbox.js"></script>
-  <script src="bank-copy.js"></script>
+  <script src="bank-copy.js?v=secure-clipboard-1"></script>
 </body>
 </html>
