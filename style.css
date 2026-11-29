@@ -1540,3 +1540,25 @@ body.invitation-locked {
   }
 }
 
+/* Use the same black and white button colors throughout the invitation. */
+button,
+a.maps-button {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+button:hover,
+button:focus-visible,
+a.maps-button:hover,
+a.maps-button:focus-visible {
+  background-color: #222 !important;
+  color: #fff !important;
+}
+
+.envelope-section .copy-bank-button,
+.envelope-section .copy-bank-button:hover,
+.envelope-section .copy-bank-button:focus-visible {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
