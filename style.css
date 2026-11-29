@@ -2,7 +2,6 @@
   --paper: #fff;
   --ink: #222;
   --muted: #000;
-  --accent: #666;
 }
 
 * {
@@ -79,31 +78,27 @@ body.invitation-locked {
 }
 .welcome-eyebrow {
   position: absolute;
+  right: 0;
   top: 16%;
-  left: 50%;
+  left: 0;
   width: max-content;
   max-width: 90%;
-  margin: 0;
-  transform: translateX(-50%);
+  margin: 0 auto;
+  text-align: center;
   color: rgb(255 255 255 / 88%);
   font-size: clamp(18px, 3vw, 26px);
   line-height: 1;
 }
 
-.welcome-title {
-  margin: 0;
-  color: #fff;
-  font-size: clamp(30px, 6vw, 54px);
-  font-weight: 400;
-}
 .welcome-names {
   position: absolute;
+  right: 0;
   top: 22%;
-  left: 50%;
+  left: 0;
   width: max-content;
   max-width: 96%;
-  margin: 0;
-  transform: translateX(-50%);
+  margin: 0 auto;
+  text-align: center;
   color: #fff;
   font-size: clamp(42px, 10vw, 82px);
   letter-spacing: -.04em;
@@ -116,9 +111,13 @@ body.invitation-locked {
 }
 .welcome-button {
   position: absolute;
-  left: 50%;
+  right: 0;
+  left: 0;
   bottom: 9%;
-  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0 auto;
+  transform: scale(1);
   padding: 13px 26px;
   border: 1px solid rgb(255 255 255 / 85%);
   border-radius: 999px;
@@ -134,8 +133,8 @@ body.invitation-locked {
   background: rgb(0 0 0 / 48%);
 }
 @keyframes welcome-button-pulse {
-  0%, 100% { transform: translateX(-50%) scale(1); }
-  50% { transform: translateX(-50%) scale(.94); }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(.94); }
 }
 @media (max-height: 520px) {
   .welcome-eyebrow { top: 10%; }
@@ -171,6 +170,7 @@ body.invitation-locked {
   transform: translateY(44px);
 }
 .gallery-fly-in.is-visible {
+  opacity: 1;
   animation: gallery-fly-in-from-bottom 320ms ease-out var(--fly-in-delay, 0ms) both;
 }
 .verse-section .gallery-title.fly-in.is-visible,
@@ -272,7 +272,7 @@ body.invitation-locked {
 
 
 /* 01 — Cover */
-.cover-section, .closing-section {
+.cover-section {
   min-height: 100svh;
   color: white;
   background: #111;
@@ -292,13 +292,13 @@ body.invitation-locked {
   background: rgba(0, 0, 0, .72);
   content: "";
 }
-.cover-photo, .closing-photo, .closing-shade {
+.cover-photo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
-.cover-photo, .closing-photo {
+.cover-photo {
   object-fit: cover;
   object-position: center 48%;
 }
@@ -316,6 +316,7 @@ body.invitation-locked {
   opacity: 0;
 }
 .cover-open-text.is-visible {
+  opacity: 1;
   animation: cover-text-open 900ms cubic-bezier(.2, .7, .25, 1) var(--cover-open-delay, 0ms) both;
 }
 @keyframes cover-text-open {
@@ -327,11 +328,6 @@ body.invitation-locked {
     opacity: 1;
     transform: translateY(0);
   }
-}
-.light-eyebrow {
-  margin-bottom: 4px;
-  color: rgb(255 255 255 / 82%);
-  font-size: 20px;
 }
 .cover-names {
   margin: 0;
@@ -380,27 +376,6 @@ body.invitation-locked {
   line-height: 2;
 }
 
-.invitation-note {
-  margin-top: 16px;
-  font-size: 14px;
-}
-.couple-signature {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  margin-top: 37px;
-  font-size: 25px;
-}
-.couple-signature i {
-  color: var(--accent);
-  font-size: 18px;
-}
-
-.event-divider {
-  margin: 22px 0 14px;
-  color: var(--accent);
-}
 .event-intro {
   max-width: 570px;
   margin: 20px auto 20px;
@@ -483,20 +458,6 @@ body.invitation-locked {
   display: inline-block;
   margin-top: 12px;
 }
-
-.event-card-single {
-  width: min(100%, 390px);
-  margin: 17px auto 0;
-}
-.event-card-single .event-time {
-  margin: 0 0 10px;
-  color: var(--accent);
-  letter-spacing: .08em;
-}
-.event-card-single h3 {
-  font-size: 26px;
-}
-
 
 /* 03 — Couple details */
 .couple-section {
@@ -656,13 +617,7 @@ body.invitation-locked {
   margin-top: 0;
 }
 
-/* Shared gallery grid styles for Section 4 */
-.gallery-section {
-  background: #eee;
-}
-.gallery-section .section-title {
-  margin-bottom: 40px;
-}
+/* Shared gallery grid styles */
 .gallery-grid {
   display: grid;
   max-width: 900px;
@@ -680,40 +635,7 @@ body.invitation-locked {
   margin-top: 35px;
 }
 
-/* 05 — Full-photo page */
-.full-photo-section {
-  min-height: 100svh;
-  padding: 0;
-  color: #fff;
-  background: #4d4d4d;
-}
-.full-photo-section .closing-shade {
-  background: linear-gradient(180deg, transparent 48%, rgb(24 24 24 / 35%));
-}
-.full-photo-caption {
-  position: absolute;
-  z-index: 1;
-  bottom: 60px;
-  left: 0;
-  width: 100%;
-  margin: 0;
-  text-align: center;
-  font-size: clamp(28px, 5vw, 46px);
-}
-.full-photo-caption i {
-  color: #ddd;
-  font-size: .7em;
-}
-
-/* 06 — Photo collage */
-.collage-section {
-  display: block;
-  min-height: 0;
-  padding: 12px 30px;
-  padding-bottom: 0;
-  overflow: visible;
-  background: #fff;
-}
+/* Photo collage */
 .collage-grid {
   position: relative;
   left: 50%;
@@ -796,30 +718,6 @@ body.invitation-locked {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .fly-in.is-visible,
-  .parents-fly-in.is-visible,
-  .hashtag-fly-in.is-visible,
-  .fly-in-from-left.is-visible,
-  .fly-in-from-right.is-visible {
-    animation-duration: 750ms;
-  }
-  .gallery-fly-in.is-visible {
-    animation: gallery-fly-in-reduced 350ms ease-out var(--fly-in-delay, 0ms) both;
-  }
-  @keyframes gallery-fly-in-reduced {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-}
-
-
 /* 07 — Digital envelope */
 .envelope-section {
   min-height: auto;
@@ -896,7 +794,7 @@ body.invitation-locked {
     padding: 70px 20px;
   }
   /* Section 1 — Cover */
-  .cover-section, .closing-section {
+  .cover-section {
     min-height: 88svh;
   }
   .cover-section {
@@ -905,10 +803,6 @@ body.invitation-locked {
     min-height: 100vh;
     min-height: 100svh;
     padding: 0;
-  }
-  .page-number {
-    right: 20px;
-    bottom: 17px;
   }
   .opening-copy {
     font-size: 15px;
@@ -932,9 +826,6 @@ body.invitation-locked {
     font-size: 20px;
     line-height: 1.8;
   }
-  .event-card-single {
-    padding: 19px 15px;
-  }
   /* Section 3 — Couple details */
   .couple-section {
     padding-top: 48px;
@@ -954,10 +845,6 @@ body.invitation-locked {
   .verse-section .gallery-grid {
     width: calc(100vw - 40px);
   }
-  /* Section 6 — Photo collage */
-  .collage-section {
-    padding: 12px 20px;
-  }
   .collage-grid {
     grid-template-rows: clamp(170px, 50vw, 275px) clamp(170px, 50vw, 260px) clamp(110px, 28vw, 160px);
     gap: 9px;
@@ -967,9 +854,6 @@ body.invitation-locked {
 
 /* Shared Responsive — mobile, tablet, and laptop widths up to 1399.98px */
 @media (max-width: 1399.98px) {
-  body {
-    overflow-x: hidden;
-  }
   .verse-section {
     min-height: auto;
     padding-bottom: 20px;
@@ -991,10 +875,6 @@ body.invitation-locked {
 /* Mobile Responsive */
 /* Additional overrides up to 767.98px, including small tablets. */
 @media (max-width: 767.98px) {
-  .collage-section {
-    min-height: 0;
-    padding-bottom: 0;
-  }
   .collage-large, .collage-small {
     grid-column: span 3;
   }
@@ -1017,17 +897,7 @@ body.invitation-locked {
     font-size: clamp(14px, 3.6vw, 19px);
     white-space: normal;
   }
-  .couple-section {
-    height: 100vh;
-    height: 100dvh;
-    min-height: 100vh;
-    min-height: 100dvh;
-    padding: 16px;
-  }
-  .couple-section .section-container {
-    min-height: calc(100vh - 32px);
-    min-height: calc(100dvh - 32px);
-  }
+  .couple-section { padding: 16px; }
   .verse-section .gallery-grid img {
     height: auto;
   }
@@ -1041,15 +911,6 @@ body.invitation-locked {
   }
 }
 
-/* Tablet Responsive */
-/* Applies from 576px to 991.98px. */
-@media (min-width: 576px) and (max-width: 991.98px) {
-  .collage-section {
-    padding-top: 8px;
-    padding-bottom: 0;
-  }
-}
-
 /* Mobile Responsive */
 /* Padding refinement up to 575.98px. */
 @media (max-width: 575.98px) {
@@ -1060,18 +921,7 @@ body.invitation-locked {
     margin-left: auto;
   }
 
-  .couple-section {
-    height: 100vh;
-    height: 100dvh;
-    min-height: 100vh;
-    min-height: 100dvh;
-    padding: 16px;
-  }
-
-  .couple-section .section-container {
-    min-height: calc(100vh - 32px);
-    min-height: calc(100dvh - 32px);
-  }
+  .couple-section { padding: 16px; }
 
   .couple-name {
     margin: 0 0 22px;
@@ -1079,10 +929,6 @@ body.invitation-locked {
 
   .couple-section .eyebrow {
     font-size: 25px;
-  }
-  .collage-section {
-    padding-top: 0;
-    padding-bottom: 0;
   }
   .envelope-section .section-title {
     font-size: 30px;
@@ -1192,28 +1038,13 @@ body.invitation-locked {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *, *::before, *::after {
-    transition-duration: .01ms !important;
-  }
-}
-
-/* Section 1: white text and symbols over the cover image. */
+/* Section 1: white text over the cover image. */
 .cover-section,
 .cover-section * {
   color: #fff !important;
 }
 
-.cover-section svg,
-.cover-section svg * {
-  fill: #fff !important;
-  stroke: #fff !important;
-}
-
-/* Section 2, 4, and 5: white surfaces with black text and symbols. */
+/* Section 2, 4, and 5: white surfaces with black text. */
 .opening-section,
 .verse-section,
 .envelope-section {
@@ -1227,26 +1058,10 @@ body.invitation-locked {
   color: #000 !important;
 }
 
-.opening-section svg,
-.opening-section svg *,
-.verse-section svg,
-.verse-section svg *,
-.envelope-section svg,
-.envelope-section svg * {
-  fill: #000 !important;
-  stroke: #000 !important;
-}
-
-/* Section 3: white text and symbols over the couple image. */
+/* Section 3: white text over the couple image. */
 .couple-section,
 .couple-section * {
   color: #fff !important;
-}
-
-.couple-section svg,
-.couple-section svg * {
-  fill: #fff !important;
-  stroke: #fff !important;
 }
 
 /* Keep the map button's mobile appearance on desktop too. */
@@ -1626,7 +1441,7 @@ a.maps-button:focus-visible {
 .couple-section .section-container {
   min-height: 0;
   width: 100%;
-  max-width: 100%;
+  max-width: 1040px;
   padding-right: 0;
   padding-left: 0;
 }
@@ -1735,13 +1550,21 @@ a.maps-button:focus-visible {
 }
 
 /* Keep phone layouts on one narrow content canvas, regardless of phone width. */
-@media (max-width: 950px) {
+@media (max-width: 767.98px) {
   .welcome-eyebrow {
     font-size: 20px;
   }
 
   .welcome-names {
-    font-size: 48px;
+    top: 22%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: none;
+    padding-inline: 12px;
+    transform: none;
+    font-size: clamp(36px, 11vw, 48px);
+    white-space: nowrap;
   }
 
   .cover-content {
@@ -1782,6 +1605,38 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Tablet widths get a wider reading column than phones. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .cover-content {
+    right: auto;
+    left: 50%;
+    width: min(100%, 760px);
+    transform: translateX(-50%);
+  }
+
+  .cover-names {
+    font-size: clamp(60px, 8vw, 76px);
+  }
+
+  .cover-invitation {
+    max-width: 680px;
+    font-size: 20px;
+    line-height: 1.6;
+  }
+
+  .couple-section .section-container {
+    max-width: 760px;
+  }
+
+  .couple-section .eyebrow {
+    font-size: 28px;
+  }
+
+  .couple-section .couple-name {
+    font-size: clamp(28px, 4vw, 34px);
+  }
+}
+
 @media (max-width: 950px) and (max-height: 520px) and (orientation: landscape) {
   .welcome-eyebrow {
     font-size: clamp(15px, 3vh, 20px);
@@ -1789,6 +1644,10 @@ a.maps-button:focus-visible {
 
   .welcome-names {
     font-size: clamp(34px, 9vh, 56px);
+  }
+
+  .cover-content {
+    width: min(100%, 430px);
   }
 
   .cover-names {
@@ -1807,12 +1666,34 @@ a.maps-button:focus-visible {
     font-size: clamp(18px, 4.5vh, 23px);
   }
 
+  .couple-section .section-container {
+    max-width: 430px;
+  }
+
   .couple-section .couple-name {
     font-size: clamp(19px, 5vh, 25px);
   }
 
   .couple-section .couple-family {
     font-size: clamp(13px, 3.4vh, 16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-delay: 0s !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .gallery-fly-in.fast-gallery-reveal.is-visible {
+    animation-delay: 0s !important;
+    animation-duration: .01ms !important;
   }
 }
 
