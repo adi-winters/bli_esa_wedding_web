@@ -1038,6 +1038,17 @@ body.invitation-locked {
 
 /* Tablet Responsive */
 /* Applies from 576px to 991.98px. */
+/* Keep background photos still on touch screens; section content keeps its own reveal animation. */
+@media (hover: none) and (pointer: coarse) {
+  .welcome-photo,
+  .cover-section > .cover-photo,
+  .couple-section > .couple-background,
+  .closing-section > .closing-photo {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 @media (min-width: 576px) and (max-width: 991.98px) {
   .collage-section {
     padding-top: 8px;
