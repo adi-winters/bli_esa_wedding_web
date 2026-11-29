@@ -1734,4 +1734,86 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Keep phone layouts on one narrow content canvas, regardless of phone width. */
+@media (max-width: 950px) {
+  .welcome-eyebrow {
+    font-size: 20px;
+  }
+
+  .welcome-names {
+    font-size: 48px;
+  }
+
+  .cover-content {
+    right: auto;
+    left: 50%;
+    width: min(100%, 430px);
+    padding-right: 20px;
+    padding-left: 20px;
+    transform: translateX(-50%);
+  }
+
+  .cover-names {
+    font-size: 46px;
+  }
+
+  .cover-invitation {
+    font-size: 18px;
+  }
+
+  .cover-invitation .name-invitator {
+    font-size: 24px;
+  }
+
+  .couple-section .section-container {
+    max-width: 430px;
+  }
+
+  .couple-section .eyebrow {
+    font-size: 25px;
+  }
+
+  .couple-section .couple-name {
+    font-size: 24px;
+  }
+
+  .couple-section .couple-family {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 950px) and (max-height: 520px) and (orientation: landscape) {
+  .welcome-eyebrow {
+    font-size: clamp(15px, 3vh, 20px);
+  }
+
+  .welcome-names {
+    font-size: clamp(34px, 9vh, 56px);
+  }
+
+  .cover-names {
+    font-size: clamp(34px, 9vh, 58px);
+  }
+
+  .cover-invitation {
+    font-size: clamp(14px, 3.5vh, 18px);
+  }
+
+  .cover-invitation .name-invitator {
+    font-size: clamp(19px, 5vh, 25px);
+  }
+
+  .couple-section .eyebrow {
+    font-size: clamp(18px, 4.5vh, 23px);
+  }
+
+  .couple-section .couple-name {
+    font-size: clamp(19px, 5vh, 25px);
+  }
+
+  .couple-section .couple-family {
+    font-size: clamp(13px, 3.4vh, 16px);
+  }
+}
+
 
