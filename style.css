@@ -536,7 +536,7 @@ body.invitation-locked {
   font-weight: 600;
 }
 .couple-and {
-  margin: 12px 0;
+  margin: 60px 0;
   color: #fff;
   font-size: 24px;
   font-style: italic;
@@ -1600,6 +1600,11 @@ a.maps-button:focus-visible {
     font-size: 24px;
   }
 
+  .couple-section .couple-and {
+    align-self: center;
+    margin: 18px 0;
+  }
+
   .couple-section .couple-family {
     font-size: 17px;
   }
@@ -1668,6 +1673,11 @@ a.maps-button:focus-visible {
 
   .couple-section .section-container {
     max-width: 430px;
+  }
+
+  .couple-section .couple-and {
+    align-self: center;
+    margin: clamp(8px, 2vh, 14px) 0;
   }
 
   .couple-section .couple-name {
