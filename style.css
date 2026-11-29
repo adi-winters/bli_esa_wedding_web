@@ -1625,10 +1625,46 @@ a.maps-button:focus-visible {
   .couple-section {
     height: auto;
     min-height: 100svh;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
   }
 
   .couple-section .section-container {
     min-height: 0;
+    width: 100%;
+    max-width: 100%;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .couple-section .couple-background {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .couple-section .couple-details,
+  .couple-section .couple-person {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .couple-section .couple-name,
+  .couple-section .couple-family {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 767.98px) and (hover: none) and (pointer: coarse) {
+  .couple-section .fly-in,
+  .couple-section .fly-in-from-left,
+  .couple-section .fly-in-from-right,
+  .couple-section .parents-fly-in,
+  .couple-section .hashtag-fly-in {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
   }
 }
 
