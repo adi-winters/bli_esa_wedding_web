@@ -120,7 +120,7 @@ body.invitation-locked {
   padding: 13px 26px;
   border: 1px solid rgb(255 255 255 / 85%);
   border-radius: 999px;
-  background: rgb(0 0 0 / 22%);
+  background: #000;
   color: #fff;
   font-size: 17px;
   cursor: pointer;
