@@ -1648,15 +1648,4 @@ a.maps-button:focus-visible {
   }
 }
 
-@media (max-width: 767.98px) and (hover: none) and (pointer: coarse) {
-  .couple-section .fly-in,
-  .couple-section .fly-in-from-left,
-  .couple-section .fly-in-from-right,
-  .couple-section .parents-fly-in,
-  .couple-section .hashtag-fly-in {
-    opacity: 1;
-    transform: none;
-    animation: none !important;
-  }
-}
 
