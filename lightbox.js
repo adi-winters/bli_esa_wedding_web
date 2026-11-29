@@ -31,7 +31,7 @@
     const onTransitionEnd = (event) => {
       if (event.target === image && event.propertyName === 'opacity') finish();
     };
-    const fallback = window.setTimeout(finish, 260);
+    const fallback = window.setTimeout(finish, 340);
     image.addEventListener('transitionend', onTransitionEnd);
   });
 
@@ -60,7 +60,7 @@
     const imageSource = source.currentSrc || source.src;
     const token = ++imageChangeToken;
     if (direction === 0) {
-      lightboxImage.classList.remove('is-changing', 'slide-next', 'slide-previous');
+      lightboxImage.classList.remove('is-changing');
       lightboxImage.src = imageSource;
       lightboxImage.alt = source.alt;
       return;
@@ -70,7 +70,6 @@
     if (token !== imageChangeToken) return;
 
     lightboxImage.classList.add('is-changing');
-    lightboxImage.classList.add(direction > 0 ? 'slide-next' : 'slide-previous');
     if (!await waitForImageFade(lightboxImage, token) || token !== imageChangeToken) return;
 
     lightboxImage.src = imageSource;
@@ -78,7 +77,7 @@
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
         if (token !== imageChangeToken) return;
-        lightboxImage.classList.remove('is-changing', 'slide-next', 'slide-previous');
+        lightboxImage.classList.remove('is-changing');
       });
     });
   };
@@ -86,10 +85,6 @@
   const openLightbox = (index, thumbnail) => {
     activeThumbnail = thumbnail;
     setImage(index, 0);
-    lightboxImage.classList.add('slide-next');
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => lightboxImage.classList.remove('slide-next'));
-    });
     lightbox.classList.add('is-open');
     lightbox.setAttribute('aria-hidden', 'false');
 
