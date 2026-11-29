@@ -68,20 +68,26 @@ body.invitation-locked {
   object-position: center 48%;
 }
 .welcome-content {
-  position: relative;
+  position: absolute;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 24px;
+  inset: 0;
+  display: block;
+  padding: 0;
   color: #fff;
 }
 .welcome-eyebrow {
-  margin: 0 0 12px;
+  position: absolute;
+  top: 16%;
+  left: 50%;
+  width: max-content;
+  max-width: 90%;
+  margin: 0;
+  transform: translateX(-50%);
   color: rgb(255 255 255 / 88%);
   font-size: clamp(18px, 3vw, 26px);
-  letter-spacing: .12em;
+  line-height: 1;
 }
+
 .welcome-title {
   margin: 0;
   color: #fff;
@@ -89,10 +95,17 @@ body.invitation-locked {
   font-weight: 400;
 }
 .welcome-names {
-  margin: 8px 0 32px;
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  width: max-content;
+  max-width: 96%;
+  margin: 0;
+  transform: translateX(-50%);
   color: #fff;
   font-size: clamp(42px, 10vw, 82px);
   letter-spacing: -.04em;
+  line-height: 1;
 }
 .welcome-names span {
   color: #ddd;
@@ -100,19 +113,32 @@ body.invitation-locked {
   font-style: italic;
 }
 .welcome-button {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  transform: translateX(-50%);
   padding: 13px 26px;
   border: 1px solid rgb(255 255 255 / 85%);
-  border-radius: 3px;
+  border-radius: 999px;
   background: rgb(0 0 0 / 22%);
   color: #fff;
   font-size: 17px;
   cursor: pointer;
-  transition: background-color .2s ease, transform .2s ease;
+  animation: welcome-button-pulse 1.8s ease-in-out infinite;
+  transition: background-color .2s ease;
 }
 .welcome-button:hover,
 .welcome-button:focus-visible {
-  transform: translateY(-2px);
   background: rgb(0 0 0 / 48%);
+}
+@keyframes welcome-button-pulse {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(.94); }
+}
+@media (max-height: 520px) {
+  .welcome-eyebrow { top: 10%; }
+  .welcome-names { top: 20%; }
+  .welcome-button { bottom: 7%; }
 }
 
 .invite-section {
