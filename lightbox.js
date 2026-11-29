@@ -19,6 +19,22 @@
   let previousBodyOverflow = '';
   let previousBodyPaddingRight = '';
 
+  const waitForImageFade = (image, token) => new Promise((resolve) => {
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      image.removeEventListener('transitionend', onTransitionEnd);
+      window.clearTimeout(fallback);
+      resolve(token === imageChangeToken);
+    };
+    const onTransitionEnd = (event) => {
+      if (event.target === image && event.propertyName === 'opacity') finish();
+    };
+    const fallback = window.setTimeout(finish, 260);
+    image.addEventListener('transitionend', onTransitionEnd);
+  });
+
   const preloadImage = (source) => {
     if (imagePreloads.has(source)) return imagePreloads.get(source);
 
@@ -54,9 +70,11 @@
     if (token !== imageChangeToken) return;
 
     lightboxImage.classList.add('is-changing');
+    lightboxImage.classList.add(direction > 0 ? 'slide-next' : 'slide-previous');
+    if (!await waitForImageFade(lightboxImage, token) || token !== imageChangeToken) return;
+
     lightboxImage.src = imageSource;
     lightboxImage.alt = source.alt;
-    lightboxImage.classList.add(direction > 0 ? 'slide-next' : 'slide-previous');
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
         if (token !== imageChangeToken) return;
