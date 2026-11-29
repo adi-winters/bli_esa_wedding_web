@@ -7,38 +7,71 @@
   if (!galleryImages.length || !lightbox) return;
 
   const lightboxImage = lightbox.querySelector('.lightbox-image');
+  const downloadButton = lightbox.querySelector('.lightbox-download');
   const closeButton = lightbox.querySelector('.lightbox-close');
   const previousButton = lightbox.querySelector('.lightbox-previous');
   const nextButton = lightbox.querySelector('.lightbox-next');
   let currentIndex = 0;
   let activeThumbnail = null  ;
   let touchStart = null;
-  let changeTimer;
+  let imageChangeToken = 0;
+  const imagePreloads = new Map();
   let previousBodyOverflow = '';
   let previousBodyPaddingRight = '';
 
-  const setImage = (index, animate = true) => {
+  const preloadImage = (source) => {
+    if (imagePreloads.has(source)) return imagePreloads.get(source);
+
+    const promise = new Promise((resolve) => {
+      const image = new Image();
+      image.decoding = 'async';
+      const finishLoading = async () => {
+        try { await image.decode(); } catch { /* The loaded image can still be displayed. */ }
+        resolve();
+      };
+      image.onload = finishLoading;
+      image.onerror = resolve;
+      image.src = source;
+      if (image.complete) finishLoading();
+    });
+    imagePreloads.set(source, promise);
+    return promise;
+  };
+
+  const setImage = async (index, direction = 0) => {
     currentIndex = (index + galleryImages.length) % galleryImages.length;
     const source = galleryImages[currentIndex];
-
-    window.clearTimeout(changeTimer);
-    if (!animate) {
-      lightboxImage.src = source.currentSrc || source.src;
+    const imageSource = source.currentSrc || source.src;
+    const token = ++imageChangeToken;
+    if (direction === 0) {
+      lightboxImage.classList.remove('is-changing', 'slide-next', 'slide-previous');
+      lightboxImage.src = imageSource;
       lightboxImage.alt = source.alt;
       return;
     }
 
+    await preloadImage(imageSource);
+    if (token !== imageChangeToken) return;
+
     lightboxImage.classList.add('is-changing');
-    changeTimer = window.setTimeout(() => {
-      lightboxImage.src = source.currentSrc || source.src;
-      lightboxImage.alt = source.alt;
-      lightboxImage.classList.remove('is-changing');
-    }, 100);
+    lightboxImage.src = imageSource;
+    lightboxImage.alt = source.alt;
+    lightboxImage.classList.add(direction > 0 ? 'slide-next' : 'slide-previous');
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        if (token !== imageChangeToken) return;
+        lightboxImage.classList.remove('is-changing', 'slide-next', 'slide-previous');
+      });
+    });
   };
 
   const openLightbox = (index, thumbnail) => {
     activeThumbnail = thumbnail;
-    setImage(index, false);
+    setImage(index, 0);
+    lightboxImage.classList.add('slide-next');
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => lightboxImage.classList.remove('slide-next'));
+    });
     lightbox.classList.add('is-open');
     lightbox.setAttribute('aria-hidden', 'false');
 
@@ -79,8 +112,33 @@
   });
 
   closeButton.addEventListener('click', closeLightbox);
-  previousButton.addEventListener('click', () => setImage(currentIndex - 1));
-  nextButton.addEventListener('click', () => setImage(currentIndex + 1));
+  downloadButton.addEventListener('click', async () => {
+    const source = galleryImages[currentIndex]?.dataset.downloadSrc;
+    if (!source) return;
+
+    downloadButton.disabled = true;
+    try {
+      const response = await fetch(source);
+      if (!response.ok) throw new Error('Foto tidak ditemukan.');
+
+      const imageBlob = await response.blob();
+      const imageUrl = URL.createObjectURL(imageBlob);
+      const fileName = new URL(source, document.baseURI).pathname.split('/').pop() || `foto-undangan-${currentIndex + 1}.jpg`;
+      const link = document.createElement('a');
+      link.href = imageUrl;
+      link.download = decodeURIComponent(fileName);
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(imageUrl), 30000);
+    } catch {
+      // Keep the lightbox quiet if the browser blocks access to the local file.
+    } finally {
+      downloadButton.disabled = false;
+    }
+  });
+  previousButton.addEventListener('click', () => setImage(currentIndex - 1, -1));
+  nextButton.addEventListener('click', () => setImage(currentIndex + 1, 1));
   lightbox.addEventListener('click', (event) => {
     if (event.target === lightbox) closeLightbox();
   });
@@ -98,7 +156,7 @@
     touchStart = null;
 
     if (Math.abs(deltaX) < 48 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
-    setImage(currentIndex + (deltaX < 0 ? 1 : -1));
+    setImage(currentIndex + (deltaX < 0 ? 1 : -1), deltaX < 0 ? 1 : -1);
   }, { passive: true });
 
   document.addEventListener('keydown', (event) => {
@@ -108,12 +166,12 @@
       closeLightbox();
     } else if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      setImage(currentIndex - 1);
+      setImage(currentIndex - 1, -1);
     } else if (event.key === 'ArrowRight') {
       event.preventDefault();
-      setImage(currentIndex + 1);
+      setImage(currentIndex + 1, 1);
     } else if (event.key === 'Tab') {
-      const controls = [closeButton, previousButton, nextButton];
+      const controls = [downloadButton, closeButton, previousButton, nextButton];
       const firstControl = controls[0];
       const lastControl = controls[controls.length - 1];
 

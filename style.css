@@ -65,7 +65,9 @@ body.invitation-locked {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 48%;
+  object-position: center top;
+  transform: scale(1.6);
+  transform-origin: center top;
 }
 .welcome-content {
   position: absolute;
@@ -168,7 +170,11 @@ body.invitation-locked {
   transform: translateY(44px);
 }
 .gallery-fly-in.is-visible {
-  animation: gallery-fly-in-from-bottom 1050ms cubic-bezier(.2, .7, .25, 1) var(--fly-in-delay, 0ms) both;
+  animation: gallery-fly-in-from-bottom 320ms ease-out var(--fly-in-delay, 0ms) both;
+}
+.verse-section .gallery-title.fly-in.is-visible,
+.verse-section .hashtag.hashtag-fly-in.is-visible {
+  animation-duration: 500ms;
 }
 .fly-in-from-left,
 .fly-in-from-right {
@@ -191,6 +197,10 @@ body.invitation-locked {
 }
 .fly-in-from-right.is-visible {
   animation: fly-in-from-right 950ms cubic-bezier(.22, .61, .36, 1) var(--fly-in-delay, 0ms) both;
+}
+.gallery-fly-in.fast-gallery-reveal.is-visible {
+  animation-duration: 90ms !important;
+  animation-delay: 0ms !important;
 }
 @keyframes fly-in-from-bottom {
   from {
@@ -341,7 +351,7 @@ body.invitation-locked {
   margin: 0 0 5px;
 }
 .cover-invitation .name-invitator {
-  font-size: 20px;
+  font-size: 30px;
   font-weight: 600;
 }
 
@@ -515,6 +525,9 @@ body.invitation-locked {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
 }
 .couple-section .eyebrow {
   margin-bottom: 20px;
@@ -866,7 +879,7 @@ body.invitation-locked {
   height: clamp(220px, 48vw, 420px);
   margin: 20px calc(50% - 50vw) -80px;
   object-fit: cover;
-  object-position: center;
+  object-position: center 70%;
 }
 
 /* Mobile Responsive */
@@ -1400,13 +1413,21 @@ body.invitation-locked {
   -webkit-user-drag: none;
   touch-action: pan-y;
   opacity: 1;
-  transform: scale(1);
-  transition: opacity .16s ease, transform .16s ease;
+  transform: translateX(0);
+  transition: opacity .2s ease, transform .22s ease-out;
+  will-change: opacity, transform;
 }
 
 .lightbox-image.is-changing {
-  opacity: .35;
-  transform: scale(.985);
+  opacity: 0;
+}
+
+.lightbox-image.slide-next {
+  transform: translateX(-28px);
+}
+
+.lightbox-image.slide-previous {
+  transform: translateX(28px);
 }
 
 .lightbox-control {
@@ -1437,6 +1458,11 @@ body.invitation-locked {
   outline-offset: 3px;
 }
 
+.lightbox-download:disabled {
+  cursor: wait;
+  opacity: .55;
+}
+
 .lightbox-control svg {
   width: 26px;
   height: 26px;
@@ -1450,6 +1476,11 @@ body.invitation-locked {
 .lightbox-close {
   top: max(20px, env(safe-area-inset-top));
   right: max(20px, env(safe-area-inset-right));
+}
+
+.lightbox-download {
+  top: max(20px, env(safe-area-inset-top));
+  left: max(20px, env(safe-area-inset-left));
 }
 
 .lightbox-previous {
@@ -1488,6 +1519,11 @@ body.invitation-locked {
   .lightbox-close {
     top: max(16px, env(safe-area-inset-top));
     right: max(16px, env(safe-area-inset-right));
+  }
+
+  .lightbox-download {
+    top: max(16px, env(safe-area-inset-top));
+    left: max(16px, env(safe-area-inset-left));
   }
 
   .lightbox-previous {
@@ -1531,6 +1567,11 @@ body.invitation-locked {
     right: max(10px, env(safe-area-inset-right));
   }
 
+  .lightbox-download {
+    top: max(10px, env(safe-area-inset-top));
+    left: max(10px, env(safe-area-inset-left));
+  }
+
   .lightbox-previous {
     left: max(10px, env(safe-area-inset-left));
   }
@@ -1560,5 +1601,11 @@ a.maps-button:focus-visible {
 .envelope-section .copy-bank-button:focus-visible {
   background-color: #000 !important;
   color: #fff !important;
+}
+
+.lightbox-control,
+.lightbox-control:hover,
+.lightbox-control:focus-visible {
+  background-color: transparent !important;
 }
 

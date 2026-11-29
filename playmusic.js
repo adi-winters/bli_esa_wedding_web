@@ -4,6 +4,34 @@
 
   if (!audio || !button) return;
 
+  let desiredPlaying = !audio.paused;
+  let playbackIntent = 0;
+  let userChangedPlayback = false;
+
+  const requestPlayback = async (shouldPlay, fromUser = false) => {
+    desiredPlaying = shouldPlay;
+    if (fromUser) userChangedPlayback = true;
+    const intent = ++playbackIntent;
+
+    if (!shouldPlay) {
+      audio.pause();
+      setPlaybackState(false);
+      return;
+    }
+
+    try {
+      await audio.play();
+      if (intent !== playbackIntent && !desiredPlaying) audio.pause();
+      else if (intent === playbackIntent) setPlaybackState(true);
+    } catch {
+      if (intent === playbackIntent) {
+        desiredPlaying = false;
+        setPlaybackState(false);
+        button.title = 'Music could not play. Check the audio file or autoplay settings.';
+      }
+    }
+  };
+
   const setPlaybackState = (isPlaying) => {
     button.setAttribute('aria-pressed', String(isPlaying));
     const label = isPlaying ? 'Pause background music' : 'Play background music';
@@ -12,22 +40,17 @@
   };
 
   button.addEventListener('click', async () => {
-    if (!audio.paused) {
-      audio.pause();
-      return;
-    }
-
-    try {
-      await audio.play();
-    } catch {
-      setPlaybackState(false);
-      button.title = 'Music could not play. Check the audio file or autoplay settings.';
-    }
+    await requestPlayback(!desiredPlaying, true);
   });
 
   audio.addEventListener('play', () => setPlaybackState(true));
-  audio.addEventListener('pause', () => setPlaybackState(false));
-  audio.addEventListener('ended', () => setPlaybackState(false));
+  audio.addEventListener('pause', () => {
+    if (audio.paused && !desiredPlaying) setPlaybackState(false);
+  });
+  audio.addEventListener('ended', () => {
+    desiredPlaying = false;
+    setPlaybackState(false);
+  });
 
   const welcomeGate = document.getElementById('welcome-gate');
   const openInvitationButton = document.getElementById('open-invitation');
@@ -53,10 +76,7 @@
   if (welcomeGate && openInvitationButton) {
     openInvitationButton.addEventListener('click', () => {
       invitationOpened = true;
-      const playback = audio.play();
-      if (playback?.then) {
-        playback.then(() => setPlaybackState(true)).catch(() => setPlaybackState(false));
-      }
+      requestPlayback(true, true);
 
       setButtonVisible(true);
       revealCoverText();
@@ -89,15 +109,9 @@
   });
 
   const startMusicOnce = () => {
-    if (autoPlayAttempted) return;
+    if (autoPlayAttempted || userChangedPlayback) return;
     autoPlayAttempted = true;
-
-    audio.play().catch(() => {
-      if (audio.paused) {
-        setPlaybackState(false);
-        button.title = 'Click to start music if autoplay is blocked.';
-      }
-    });
+    requestPlayback(true);
   };
 
   const removeFirstInteractionListeners = () => {
@@ -107,13 +121,11 @@
 
   const startMusicOnFirstInteraction = (event) => {
     if (document.body.classList.contains('invitation-locked')) return;
-    if (event.target instanceof Element && event.target.closest('#music-toggle, #open-invitation')) return;
+    if (userChangedPlayback || !audio.paused) return;
+    if (event.target instanceof Element && event.target.closest('#music-toggle, #open-invitation, .gallery-grid, .collage-grid, #gallery-lightbox')) return;
 
-    audio.play().then(() => {
-      setPlaybackState(true);
+    requestPlayback(true).then(() => {
       removeFirstInteractionListeners();
-    }).catch(() => {
-      setPlaybackState(false);
     });
   };
 
