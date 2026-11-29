@@ -1424,22 +1424,13 @@ body.invitation-locked {
   -webkit-user-drag: none;
   touch-action: pan-y;
   opacity: 1;
-  transform: translateX(0);
-  transition: opacity .24s ease, transform .28s cubic-bezier(.22, .61, .36, 1);
-  will-change: opacity, transform;
+  transition: opacity .28s ease-in-out;
+  will-change: opacity;
   backface-visibility: hidden;
 }
 
 .lightbox-image.is-changing {
   opacity: 0;
-}
-
-.lightbox-image.slide-next {
-  transform: translate3d(-12px, 0, 0);
-}
-
-.lightbox-image.slide-previous {
-  transform: translate3d(12px, 0, 0);
 }
 
 .lightbox-control {
