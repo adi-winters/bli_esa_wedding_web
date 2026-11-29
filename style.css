@@ -1425,8 +1425,9 @@ body.invitation-locked {
   touch-action: pan-y;
   opacity: 1;
   transform: translateX(0);
-  transition: opacity .2s ease, transform .22s ease-out;
+  transition: opacity .24s ease, transform .28s cubic-bezier(.22, .61, .36, 1);
   will-change: opacity, transform;
+  backface-visibility: hidden;
 }
 
 .lightbox-image.is-changing {
@@ -1434,11 +1435,11 @@ body.invitation-locked {
 }
 
 .lightbox-image.slide-next {
-  transform: translateX(-28px);
+  transform: translate3d(-12px, 0, 0);
 }
 
 .lightbox-image.slide-previous {
-  transform: translateX(28px);
+  transform: translate3d(12px, 0, 0);
 }
 
 .lightbox-control {
