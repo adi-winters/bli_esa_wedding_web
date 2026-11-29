@@ -163,6 +163,7 @@ body.invitation-locked {
   opacity: 0;
 }
 .fly-in.is-visible {
+  opacity: 1;
   animation: fly-in-from-bottom 950ms cubic-bezier(.22, .61, .36, 1) var(--fly-in-delay, 0ms) both;
 }
 .gallery-fly-in {
@@ -184,18 +185,22 @@ body.invitation-locked {
   opacity: 0;
 }
 .parents-fly-in.is-visible {
+  opacity: 1;
   animation: fly-in-from-bottom 950ms cubic-bezier(.22, .61, .36, 1) var(--fly-in-delay, 0ms) both;
 }
 .hashtag-fly-in {
   opacity: 0;
 }
 .hashtag-fly-in.is-visible {
+  opacity: 1;
   animation: hashtag-fly-in 950ms cubic-bezier(.22, .61, .36, 1) var(--fly-in-delay, 0ms) both;
 }
 .fly-in-from-left.is-visible {
+  opacity: 1;
   animation: fly-in-from-left 950ms cubic-bezier(.22, .61, .36, 1) var(--fly-in-delay, 0ms) both;
 }
 .fly-in-from-right.is-visible {
+  opacity: 1;
   animation: fly-in-from-right 950ms cubic-bezier(.22, .61, .36, 1) var(--fly-in-delay, 0ms) both;
 }
 .gallery-fly-in.fast-gallery-reveal.is-visible {
