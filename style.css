@@ -1620,3 +1620,15 @@ a.maps-button:focus-visible {
   background-color: transparent !important;
 }
 
+/* Keep section 3 steady while mobile browser chrome expands and collapses during scroll. */
+@media (max-width: 767.98px) {
+  .couple-section {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .couple-section .section-container {
+    min-height: 0;
+  }
+}
+
