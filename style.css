@@ -1,3 +1,4 @@
+/* Shared base styles apply to mobile, tablet, and desktop. Responsive overrides below are kept in cascade order. */
 :root {
   --paper: #fff;
   --ink: #222;
@@ -136,6 +137,7 @@ body.invitation-locked {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(.94); }
 }
+/* Responsive styles */
 @media (max-height: 520px) {
   .welcome-eyebrow { top: 10%; }
   .welcome-names { top: 20%; }
@@ -271,7 +273,7 @@ body.invitation-locked {
 
 
 
-/* 01 — Cover */
+/* 01 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Cover */
 .cover-section {
   min-height: 100svh;
   color: white;
@@ -356,7 +358,7 @@ body.invitation-locked {
   font-weight: 600;
 }
 
-/* 02 — Invitation and event details */
+/* 02 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Invitation and event details */
 .om-swastyastu-image {
   display: block;
   width: min(124px, 35vw);
@@ -459,7 +461,7 @@ body.invitation-locked {
   margin-top: 12px;
 }
 
-/* 03 — Couple details */
+/* 03 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Couple details */
 .couple-section {
   height: 100vh;
   height: 100dvh;
@@ -634,7 +636,7 @@ body.invitation-locked {
   }
 }
 
-/* 04 — Verse and gallery */
+/* 04 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Verse and gallery */
 .verse-section {
   min-height: auto;
   padding-bottom: 20px;
@@ -752,6 +754,7 @@ body.invitation-locked {
   }
 }
 
+/* Mobile landscape and tablet responsive styles */
 @media (min-width: 576px) and (max-width: 991.98px) {
   .verse-section .collage-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -769,6 +772,7 @@ body.invitation-locked {
   }
 }
 
+/* Mobile responsive styles */
 @media (max-width: 575.98px) {
   .verse-section .gallery-grid {
     gap: 10px;
@@ -793,7 +797,7 @@ body.invitation-locked {
   }
 }
 
-/* 07 — Digital envelope */
+/* 07 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Digital envelope */
 .envelope-section {
   min-height: auto;
   background: #fff;
@@ -868,7 +872,7 @@ body.invitation-locked {
     min-height: 100svh;
     padding: 70px 20px;
   }
-  /* Section 1 — Cover */
+  /* Section 1 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Cover */
   .cover-section {
     min-height: 88svh;
   }
@@ -882,7 +886,7 @@ body.invitation-locked {
   .opening-copy {
     font-size: 15px;
   }
-  /* Section 4 — Gallery */
+  /* Section 4 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Gallery */
   .gallery-grid {
     gap: 7px;
   }
@@ -892,7 +896,7 @@ body.invitation-locked {
   .gallery-grid img:nth-child(2) {
     margin-top: 20px;
   }
-  /* Section 2 — Invitation and event details */
+  /* Section 2 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Invitation and event details */
   .opening-section {
     min-height: 92svh;
     padding: 36px 20px 44px;
@@ -901,7 +905,7 @@ body.invitation-locked {
     font-size: 20px;
     line-height: 1.8;
   }
-  /* Section 3 — Couple details */
+  /* Section 3 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Couple details */
   .couple-section {
     padding-top: 48px;
     padding-bottom: 60px;
@@ -909,7 +913,7 @@ body.invitation-locked {
   .couple-section .section-container {
     min-height: calc(100svh - 108px);
   }
-  /* Section 4 — Verse and gallery */
+  /* Section 4 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Verse and gallery */
   .verse-section {
     padding-top: 48px;
     padding-bottom: 60px;
@@ -927,7 +931,7 @@ body.invitation-locked {
 
 }
 
-/* Shared Responsive — mobile, tablet, and laptop widths up to 1399.98px */
+/* Shared Responsive ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â mobile, tablet, and laptop widths up to 1399.98px */
 @media (max-width: 1399.98px) {
   .verse-section {
     min-height: auto;
@@ -1074,12 +1078,14 @@ body.invitation-locked {
   }
 }
 
+/* Mobile responsive styles */
 @media (min-width: 576px) and (max-width: 767.98px) {
   .event-venue p {
     font-size: clamp(16px, 3.2vw, 21px);
   }
 }
 
+/* Responsive styles */
 @media (min-width: 992px) {
   .verse-section {
     padding-top: 50px;
@@ -1099,6 +1105,7 @@ body.invitation-locked {
   }
 }
 
+/* Shared responsive styles */
 @media (max-width: 991.98px) {
   .opening-section {
     width: 100%;
@@ -1231,6 +1238,7 @@ body.invitation-locked {
   display: block;
 }
 
+/* Mobile responsive styles */
 @media (max-width: 575.98px) {
   .music-toggle {
     right: max(14px, env(safe-area-inset-right));
@@ -1255,6 +1263,7 @@ body.invitation-locked {
   to { opacity: 0; }
 }
 
+/* Accessibility motion preference */
 @media (prefers-reduced-motion: reduce) {
   .music-toggle.is-visible,
   .music-toggle.is-hiding {
@@ -1262,6 +1271,7 @@ body.invitation-locked {
   }
 }
 
+/* Desktop responsive styles */
 @media (min-width: 1024px) {
   .cover-section::before,
   .couple-section::before {
@@ -1425,6 +1435,7 @@ body.invitation-locked {
   transform: translateY(-50%) scale(1.06);
 }
 
+/* Mobile landscape and tablet responsive styles */
 @media (min-width: 576px) and (max-width: 991.98px) {
   .gallery-lightbox {
     padding: 72px 78px;
@@ -1460,6 +1471,7 @@ body.invitation-locked {
   }
 }
 
+/* Mobile responsive styles */
 @media (max-width: 575.98px) {
   .gallery-lightbox {
     padding: 64px 12px 58px;
@@ -1755,6 +1767,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Short-screen landscape responsive styles */
 @media (max-width: 950px) and (max-height: 520px) and (orientation: landscape) {
   .welcome-eyebrow {
     font-size: clamp(15px, 3vh, 20px);
@@ -1802,6 +1815,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Accessibility motion preference */
 @media (prefers-reduced-motion: reduce) {
   html,
   *,
@@ -1812,6 +1826,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Desktop responsive styles */
 @media (min-width: 1024px) {
   .couple-section .section-container {
     min-height: calc(100svh - 2 * clamp(36px, 5vh, 64px));
@@ -1842,6 +1857,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Mobile responsive styles */
 @media (max-width: 767.98px) {
   .couple-section {
     padding: 16px;
@@ -1899,6 +1915,7 @@ a.maps-button:focus-visible {
   margin-block: clamp(2px, .5svh, 7px);
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .couple-section .eyebrow {
     font-size: clamp(27px, min(3.6vw, 4svh), 38px);
@@ -1921,6 +1938,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Mobile responsive styles */
 @media (max-width: 767.98px) and (max-height: 520px) and (orientation: landscape) {
   .couple-section .eyebrow {
     font-size: clamp(18px, 4.5svh, 23px);
@@ -1947,6 +1965,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .couple-section {
     padding: 24px;
@@ -2003,6 +2022,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) and (max-height: 600px) and (orientation: landscape) {
   .couple-section {
     padding: 12px 24px;
@@ -2040,6 +2060,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Responsive styles */
 @media (min-width: 768px) {
   .welcome-gate {
     isolation: isolate;
@@ -2113,6 +2134,7 @@ a.maps-button:focus-visible {
 
 }
 
+/* Desktop responsive styles */
 @media (min-width: 1024px) {
   .couple-section .couple-background {
     object-fit: contain;
@@ -2125,6 +2147,7 @@ a.maps-button:focus-visible {
   object-position: center 58%;
 }
 
+/* Mobile responsive styles */
 @media (max-width: 767.98px) {
   .closing-photo-frame {
     display: block;
@@ -2154,6 +2177,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Responsive styles */
 @media (max-width: 1023.98px) {
   .closing-photo-frame {
     left: 50%;
@@ -2180,6 +2204,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Mobile responsive styles */
 @media (max-width: 767.98px) {
   .closing-blessing-photo {
     position: relative;
@@ -2195,6 +2220,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Responsive styles */
 @media (min-width: 768px) {
   .closing-photo-frame {
     position: relative;
@@ -2235,6 +2261,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Mobile responsive styles */
 @media (max-width: 767.98px) {
   .closing-photo-frame {
     display: contents;
@@ -2322,6 +2349,7 @@ a.maps-button:focus-visible {
   object-position: center 58%;
 }
 
+/* Tablet and desktop responsive styles */
 @media (min-width: 576px) {
   .verse-section .collage-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -2338,6 +2366,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Desktop responsive styles */
 @media (min-width: 1024px) {
   .welcome-photo {
     top: 0;
@@ -2360,6 +2389,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Responsive styles */
 @media (max-width: 1023.98px) {
   .closing-photo-frame {
     left: 50%;
@@ -2388,6 +2418,7 @@ a.maps-button:focus-visible {
 
 
 
+/* Mobile responsive styles */
 @media (max-width: 767.98px) {
   .closing-blessing-photo {
     position: relative;
@@ -2403,6 +2434,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Responsive styles */
 @media (min-width: 768px) {
   .closing-photo-frame {
     position: relative;
@@ -2443,6 +2475,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Mobile responsive styles */
 @media (max-width: 767.98px) {
   .closing-photo-frame {
     display: contents;
@@ -2453,6 +2486,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .closing-photo-frame {
     height: clamp(280px, 42svh, 420px);
@@ -2463,12 +2497,14 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .closing-photo-frame {
     height: clamp(360px, 55svh, 560px);
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .closing-photo-frame {
     height: clamp(480px, 65svh, 680px);
@@ -2479,36 +2515,42 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .closing-blessing-photo {
     object-position: center 50%;
   }
 }
 
+/* Desktop responsive styles */
 @media (min-width: 1024px) {
   .closing-blessing-photo {
     object-position: center 50%;
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .closing-blessing-photo {
     object-position: center 80%;
   }
 }
 
+/* Desktop responsive styles */
 @media (min-width: 1024px) {
   .closing-photo-frame {
     height: clamp(360px, 55svh, 620px);
   }
 }
 
+/* Desktop responsive styles */
 @media (min-width: 1024px) {
   .closing-blessing-photo {
     transform: translateY(-30%);
   }
 }
 
+/* Desktop responsive styles */
 @media (min-width: 1024px) {
   .closing-blessing-photo {
     height: 115%;
@@ -2516,6 +2558,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Desktop responsive styles */
 @media (min-width: 1024px) {
   .closing-photo-frame::before {
     inset: auto -24px auto;
@@ -2530,6 +2573,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Desktop responsive styles */
 @media (min-width: 1024px) {
   .closing-photo-frame::before {
     top: -17%;
@@ -2542,6 +2586,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Desktop responsive styles */
 @media (min-width: 1024px) {
   .verse-section .gallery-grid img {
     height: clamp(300px, 38vh, 440px);
@@ -2558,6 +2603,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Desktop responsive styles */
 @media (min-width: 1024px) {
   .verse-section .gallery-grid img {
     aspect-ratio: 4 / 5;
@@ -2688,6 +2734,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .welcome-eyebrow {
     top: 5%;
@@ -2820,6 +2867,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .opening-section .section-container .event-panel {
     width: min(100%, 700px);
@@ -2827,6 +2875,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .welcome-eyebrow {
     font-size: clamp(28px, 4.2vw, 38px);
@@ -2922,6 +2971,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .welcome-eyebrow { font-size: clamp(30px, 4.4vw, 40px); }
   .welcome-names { font-size: clamp(74px, 9.5vw, 96px); }
@@ -2970,12 +3020,14 @@ a.maps-button:focus-visible {
   .closing-blessing { font-size: clamp(30px, 3.8vw, 38px); }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .couple-section .hashtag {
     font-size: clamp(36px, 5vw, 46px);
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .couple-section .hashtag {
     font-size: clamp(29px, 4vw, 38px);
@@ -2986,6 +3038,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .bank-account > span {
     font-size: clamp(30px, 3.8vw, 38px);
@@ -2993,6 +3046,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .envelope-section .bank-card {
     width: min(100%, 560px);
@@ -3013,12 +3067,14 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .envelope-section .bank-underline {
     height: 3px;
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .envelope-section .bank-underline {
     position: relative;
@@ -3030,6 +3086,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .envelope-section .bank-underline {
     position: static;
@@ -3040,6 +3097,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .opening-section {
     min-height: 0;
@@ -3055,6 +3113,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .event-venue .maps-button {
     padding: 14px 26px;
@@ -3062,6 +3121,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .envelope-section .bank-card {
     width: min(100%, 620px);
@@ -3085,6 +3145,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .closing-photo-frame {
     height: clamp(420px, 54vw, 560px);
@@ -3102,6 +3163,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .verse-section .gallery-grid img {
     height: clamp(420px, 54vw, 560px);
@@ -3112,6 +3174,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Desktop responsive styles */
 @media (min-width: 1024px) {
   .verse-section .gallery-grid img {
     height: clamp(380px, 45svh, 540px);
@@ -3122,6 +3185,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Desktop responsive styles */
 @media (min-width: 1024px) {
   .verse-section .gallery-grid,
   .verse-section .collage-grid {
@@ -3130,48 +3194,56 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .verse-section .collage-grid {
     grid-template-rows: clamp(360px, 48vw, 480px) clamp(320px, 42vw, 420px) clamp(220px, 31vw, 310px);
   }
 }
 
+/* Desktop responsive styles */
 @media (min-width: 1024px) {
   .verse-section .collage-grid {
     grid-template-rows: 480px 420px 300px;
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .verse-section .collage-grid {
     grid-template-rows: clamp(360px, 48vw, 480px) clamp(400px, 52vw, 540px) clamp(300px, 40vw, 410px);
   }
 }
 
+/* Desktop responsive styles */
 @media (min-width: 1024px) {
   .verse-section .collage-grid {
     grid-template-rows: 480px 540px 400px;
   }
 }
 
+/* Mobile responsive styles */
 @media (max-width: 767.98px) {
   .couple-section .couple-name {
     margin-bottom: clamp(16px, 2svh, 22px);
   }
 }
 
+/* Tablet responsive styles */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .couple-section .couple-name {
     margin-bottom: clamp(20px, 2.5svh, 28px);
   }
 }
 
+/* Desktop responsive styles */
 @media (min-width: 1024px) {
   .couple-section .couple-name {
     margin-bottom: clamp(24px, 2.5svh, 32px);
   }
 }
 
+/* Mobile responsive styles */
 @media (max-width: 767.98px) and (min-height: 800px) and (orientation: portrait) {
   .couple-section .eyebrow {
     font-size: clamp(27px, min(7.5vw, 3.8svh), 35px);
@@ -3198,6 +3270,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Mobile responsive styles */
 @media (max-width: 767.98px) and (min-height: 800px) and (orientation: portrait) {
   .cover-invitation {
     font-size: clamp(20px, min(5vw, 2.5svh), 25px);
@@ -3209,6 +3282,7 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Mobile responsive styles */
 @media (max-width: 767.98px) and (min-height: 800px) and (orientation: portrait) {
   .opening-section {
     min-height: 0;
@@ -3221,8 +3295,34 @@ a.maps-button:focus-visible {
   }
 }
 
+/* Mobile responsive styles */
 @media (max-width: 767.98px) and (min-height: 800px) and (orientation: portrait) {
   .couple-section .couple-name {
     font-size: clamp(24px, min(7.8vw, 3.7svh), 33px);
   }
 }
+
+
+/* Desktop responsive styles: add breathing room below the Section 3 heading. */
+@media (min-width: 1024px) {
+  .couple-section .eyebrow {
+    margin-bottom: clamp(18px, 2.5vh, 32px);
+  }
+}
+
+
+/* Desktop responsive styles: slightly reduce Section 3 couple names. */
+@media (min-width: 1024px) {
+  .couple-section .couple-name {
+    font-size: clamp(24px, 2vw, 34px);
+  }
+}
+
+
+/* Desktop responsive styles: add a little space around the ampersand. */
+@media (min-width: 1024px) {
+  .couple-section .couple-and {
+    margin-block: 12px;
+  }
+}
+
