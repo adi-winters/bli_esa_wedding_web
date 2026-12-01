@@ -1169,7 +1169,7 @@ body.invitation-locked {
 
 .music-toggle {
   position: fixed;
-  z-index: 9999;
+  z-index: 1500;
   right: max(18px, env(safe-area-inset-right));
   bottom: max(18px, env(safe-area-inset-bottom));
   display: grid;
