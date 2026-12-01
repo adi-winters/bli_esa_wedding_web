@@ -7,9 +7,12 @@
   const envelopeTitle = document.querySelector('.envelope-section .section-title');
   const coupleHashtag = document.querySelector('.couple-section .hashtag');
   let coupleHashtagAnimationComplete = !coupleHashtag;
-  let gallerySequenceStarted = false;
   let gallerySequenceComplete = galleryTargets.length === 0;
   let envelopeTitlePending = false;
+  const galleryRevealQueue = [];
+  const queuedGalleryTargets = new Set();
+  const completedGalleryTargets = new Set();
+  let activeGalleryTarget = null;
 
   const coupleDelays = new Map([
     [document.querySelector('.couple-section .eyebrow'), 0],
@@ -60,34 +63,60 @@
     });
   }, { threshold: 0.08, rootMargin: '0px 0px -10% 0px' }) : null;
 
-  const startGallerySequence = (currentObserver) => {
-    if (gallerySequenceStarted) return;
-    gallerySequenceStarted = true;
+  const finishGalleryReveal = (target) => {
+    if (activeGalleryTarget !== target) return;
 
-    galleryTargets.forEach((target) => reveal(target, currentObserver));
+    activeGalleryTarget = null;
+    completedGalleryTargets.add(target);
+    gallerySequenceComplete = completedGalleryTargets.size === galleryTargets.length;
 
-    const longestDelay = galleryTargets.reduce((longest, target) => {
-      const delay = Number.parseFloat(target.style.getPropertyValue('--fly-in-delay')) || 0;
-      return Math.max(longest, delay);
-    }, 0);
+    if (gallerySequenceComplete && envelopeTitlePending && envelopeTitle) {
+      reveal(envelopeTitle, observer);
+    }
 
-    window.setTimeout(() => {
-      gallerySequenceComplete = true;
-      if (envelopeTitlePending && envelopeTitle) reveal(envelopeTitle, observer);
-    }, longestDelay + 360);
+    startNextGalleryReveal();
   };
+
+  const startNextGalleryReveal = () => {
+    if (activeGalleryTarget || galleryRevealQueue.length === 0) return;
+
+    const target = galleryRevealQueue.shift();
+    activeGalleryTarget = target;
+    reveal(target, observer);
+
+    // Keep the queue moving even if a browser skips the animationend event.
+    window.setTimeout(() => finishGalleryReveal(target), 1200);
+  };
+
+  const queueGalleryReveal = (target) => {
+    if (target.classList.contains('is-visible') || queuedGalleryTargets.has(target)) return;
+
+    queuedGalleryTargets.add(target);
+    target.style.setProperty('--fly-in-delay', '0ms');
+    galleryRevealQueue.push(target);
+    galleryRevealQueue.sort((first, second) => galleryTargets.indexOf(first) - galleryTargets.indexOf(second));
+    startNextGalleryReveal();
+  };
+
+  galleryTargets.forEach((target) => {
+    target.addEventListener('animationend', (event) => {
+      if (event.animationName === 'gallery-fly-in-from-bottom') {
+        finishGalleryReveal(target);
+      }
+    });
+  });
 
   const revealTarget = (target, currentObserver) => {
     if (target.closest('.verse-section') && !coupleHashtagAnimationComplete) return;
 
     if (galleryTargets.includes(target)) {
-      startGallerySequence(currentObserver);
+      queueGalleryReveal(target);
       return;
     }
 
     if (target === envelopeTitle && !gallerySequenceComplete) {
       envelopeTitlePending = true;
-      startGallerySequence(currentObserver);
+      galleryTargets.forEach(queueGalleryReveal);
       return;
     }
 
