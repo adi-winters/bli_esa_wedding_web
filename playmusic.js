@@ -157,21 +157,8 @@
     setPlaybackState(false);
   });
 
-  // Automatically show or hide the music button based on the cover section.
-  const coverSection = document.querySelector('.cover-section');
-
-  if ('IntersectionObserver' in window && coverSection) {
-    const coverObserver = new IntersectionObserver(([entry]) => {
-      const coverFillsScreen =
-        entry.isIntersecting && entry.intersectionRatio >= 0.5;
-
-      setButtonVisible(invitationOpened && !coverFillsScreen);
-    }, {
-      threshold: [0, 0.5]
-    });
-
-    coverObserver.observe(coverSection);
-  }
+  // Keep the music button visible after the invitation has been opened,
+  // regardless of the current scroll position.
 
   // Clean up the hiding animation class after the animation finishes.
   button.addEventListener('animationend', (event) => {
