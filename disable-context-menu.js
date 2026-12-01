@@ -1,7 +1,20 @@
-// Discourage casual inspection; browser developer tools cannot be fully blocked.
-document.addEventListener('contextmenu', (event) => {
+// Block the page context menu where the browser allows page scripts to do so.
+const blockContextMenu = (event) => {
   event.preventDefault();
-});
+  event.stopImmediatePropagation();
+};
+
+window.addEventListener('contextmenu', blockContextMenu, true);
+document.addEventListener('contextmenu', blockContextMenu, true);
+
+// Also suppress the right-button press default on mouse and pen input.
+document.addEventListener('pointerdown', (event) => {
+  if (event.button === 2) event.preventDefault();
+}, true);
+
+document.addEventListener('mousedown', (event) => {
+  if (event.button === 2) event.preventDefault();
+}, true);
 
 document.addEventListener('keydown', (event) => {
   const key = event.key.toLowerCase();
