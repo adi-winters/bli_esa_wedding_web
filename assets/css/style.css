@@ -1267,11 +1267,11 @@ body.invitation-locked {
   }
 
   .cover-section::before {
-    background-image: url("assets/image/preview/halaman1.webp");
+    background-image: url("../image/preview/halaman1.webp");
   }
 
   .couple-section::before {
-    background-image: url("assets/image/preview/halaman3.webp");
+    background-image: url("../image/preview/halaman3.webp");
   }
 
   .cover-photo,
@@ -2051,7 +2051,7 @@ a.maps-button:focus-visible {
     position: absolute;
     z-index: -1;
     inset: -24px;
-    background: url("assets/image/preview/coverpertama.webp") center / cover no-repeat;
+    background: url("../image/preview/coverpertama.webp") center / cover no-repeat;
     filter: blur(20px) brightness(.72);
     transform: scale(1.04);
     content: "";
@@ -2067,7 +2067,7 @@ a.maps-button:focus-visible {
     position: absolute;
     z-index: -1;
     inset: -24px;
-    background: url("assets/image/preview/halaman1.webp") center / cover no-repeat;
+    background: url("../image/preview/halaman1.webp") center / cover no-repeat;
     filter: blur(20px) brightness(.72);
     transform: scale(1.04);
     content: "";
@@ -2102,7 +2102,7 @@ a.maps-button:focus-visible {
     position: absolute;
     z-index: -1;
     inset: -24px;
-    background: url("assets/image/preview/halaman3.webp") center / cover no-repeat;
+    background: url("../image/preview/halaman3.webp") center / cover no-repeat;
     filter: blur(20px) brightness(.72);
     transform: scale(1.04);
     content: "";
@@ -2221,7 +2221,7 @@ a.maps-button:focus-visible {
     position: absolute;
     z-index: -1;
     inset: -24px;
-    background: url("assets/image/preview/halamanterakhir.webp") center / cover no-repeat;
+    background: url("../image/preview/halamanterakhir.webp") center / cover no-repeat;
     filter: blur(20px) brightness(.72);
     transform: scale(1.04);
     content: "";
@@ -2313,7 +2313,7 @@ a.maps-button:focus-visible {
   position: absolute;
   z-index: -1;
   inset: -24px;
-  background: url("assets/image/preview/halamanterakhir.webp") center / cover no-repeat;
+  background: url("../image/preview/halamanterakhir.webp") center / cover no-repeat;
   filter: blur(20px) brightness(.72);
   transform: scale(1.04);
   content: "";
@@ -2435,7 +2435,7 @@ a.maps-button:focus-visible {
     position: absolute;
     z-index: -1;
     inset: -24px;
-    background: url("assets/image/preview/halamanterakhir.webp") center / cover no-repeat;
+    background: url("../image/preview/halamanterakhir.webp") center / cover no-repeat;
     filter: blur(20px) brightness(.72);
     transform: scale(1.04);
     content: "";
