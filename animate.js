@@ -3,6 +3,11 @@
     '.opening-section .opening-copy, .opening-section .event-panel, .opening-section .event-intro, .couple-section .eyebrow, .couple-section .couple-role, .couple-section .couple-name, .couple-section .couple-family, .couple-section .couple-and, .couple-section .hashtag, .envelope-section .section-title, .envelope-section .opening-copy, .envelope-section .bank-account, .verse-section .section-container > :not(.visually-hidden):not(.gallery-grid):not(.collage-grid), .verse-section .gallery-grid img, .verse-section .collage-grid img'
   ));
   const bankAccounts = Array.from(document.querySelectorAll('.envelope-section .bank-account'));
+  const galleryTargets = targets.filter((target) => target.matches('.gallery-grid img, .collage-grid img'));
+  const envelopeTitle = document.querySelector('.envelope-section .section-title');
+  let gallerySequenceStarted = false;
+  let gallerySequenceComplete = galleryTargets.length === 0;
+  let envelopeTitlePending = false;
 
   const coupleDelays = new Map([
     [document.querySelector('.couple-section .eyebrow'), 0],
@@ -49,9 +54,41 @@
 
   const observer = 'IntersectionObserver' in window ? new IntersectionObserver((entries, currentObserver) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) reveal(entry.target, currentObserver);
+      if (entry.isIntersecting) revealTarget(entry.target, currentObserver);
     });
   }, { threshold: 0.08, rootMargin: '0px 0px -10% 0px' }) : null;
+
+  const startGallerySequence = (currentObserver) => {
+    if (gallerySequenceStarted) return;
+    gallerySequenceStarted = true;
+
+    galleryTargets.forEach((target) => reveal(target, currentObserver));
+
+    const longestDelay = galleryTargets.reduce((longest, target) => {
+      const delay = Number.parseFloat(target.style.getPropertyValue('--fly-in-delay')) || 0;
+      return Math.max(longest, delay);
+    }, 0);
+
+    window.setTimeout(() => {
+      gallerySequenceComplete = true;
+      if (envelopeTitlePending && envelopeTitle) reveal(envelopeTitle, observer);
+    }, longestDelay + 360);
+  };
+
+  const revealTarget = (target, currentObserver) => {
+    if (galleryTargets.includes(target)) {
+      startGallerySequence(currentObserver);
+      return;
+    }
+
+    if (target === envelopeTitle && !gallerySequenceComplete) {
+      envelopeTitlePending = true;
+      startGallerySequence(currentObserver);
+      return;
+    }
+
+    reveal(target, currentObserver);
+  };
 
   targets.forEach((target) => observer?.observe(target));
 
@@ -60,7 +97,7 @@
     targets.forEach((target) => {
       if (target.classList.contains('is-visible')) return;
       const bounds = target.getBoundingClientRect();
-      if (bounds.top < activationBottom && bounds.bottom > 0) reveal(target, observer);
+      if (bounds.top < activationBottom && bounds.bottom > 0) revealTarget(target, observer);
     });
   };
 
@@ -85,13 +122,13 @@
 
     if (scrollSpeed > 1.2) {
       targets.forEach((target) => {
-        if (!target.matches('.gallery-grid img, .collage-grid img')) return;
+        if (!target.matches('.gallery-grid img, .collage-grid img') || target.classList.contains('is-visible')) return;
         const bounds = target.getBoundingClientRect();
         if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
 
         target.style.setProperty('--fly-in-delay', '0ms');
         target.classList.add('fast-gallery-reveal');
-        reveal(target, observer);
+        revealTarget(target, observer);
       });
     }
 
@@ -102,5 +139,8 @@
 
   window.addEventListener('scroll', handleScroll, { passive: true });
   window.addEventListener('resize', scheduleViewportCheck);
+  window.addEventListener('pageshow', scheduleViewportCheck);
+  window.addEventListener('load', scheduleViewportCheck, { once: true });
+  window.visualViewport?.addEventListener('resize', scheduleViewportCheck);
   scheduleViewportCheck();
 })();
