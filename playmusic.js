@@ -1,16 +1,30 @@
+
 (() => {
   const audio = document.getElementById('background-music');
   const button = document.getElementById('music-toggle');
 
   if (!audio || !button) return;
 
-  let desiredPlaying = !audio.paused;
+  let desiredPlaying = false;
   let playbackIntent = 0;
-  let userChangedPlayback = false;
+  let invitationOpened = false;
 
-  const requestPlayback = async (shouldPlay, fromUser = false) => {
+  const welcomeGate = document.getElementById('welcome-gate');
+  const openInvitationButton = document.getElementById('open-invitation');
+
+  const setPlaybackState = (isPlaying) => {
+    button.setAttribute('aria-pressed', String(isPlaying));
+
+    const label = isPlaying
+      ? 'Pause background music'
+      : 'Play background music';
+
+    button.setAttribute('aria-label', label);
+    button.title = label;
+  };
+
+  const requestPlayback = async (shouldPlay) => {
     desiredPlaying = shouldPlay;
-    if (fromUser) userChangedPlayback = true;
     const intent = ++playbackIntent;
 
     if (!shouldPlay) {
@@ -21,8 +35,12 @@
 
     try {
       await audio.play();
-      if (intent !== playbackIntent && !desiredPlaying) audio.pause();
-      else if (intent === playbackIntent) setPlaybackState(true);
+
+      if (intent === playbackIntent && desiredPlaying) {
+        setPlaybackState(true);
+      } else {
+        audio.pause();
+      }
     } catch {
       if (intent === playbackIntent) {
         desiredPlaying = false;
@@ -31,63 +49,6 @@
       }
     }
   };
-
-  const setPlaybackState = (isPlaying) => {
-    button.setAttribute('aria-pressed', String(isPlaying));
-    const label = isPlaying ? 'Pause background music' : 'Play background music';
-    button.setAttribute('aria-label', label);
-    button.title = label;
-  };
-
-  button.addEventListener('click', async () => {
-    await requestPlayback(!desiredPlaying, true);
-  });
-
-  audio.addEventListener('play', () => setPlaybackState(true));
-  audio.addEventListener('pause', () => {
-    if (audio.paused && !desiredPlaying) setPlaybackState(false);
-  });
-  audio.addEventListener('ended', () => {
-    desiredPlaying = false;
-    setPlaybackState(false);
-  });
-
-  const welcomeGate = document.getElementById('welcome-gate');
-  const openInvitationButton = document.getElementById('open-invitation');
-  let invitationOpened = false;
-
-  const revealCoverText = () => {
-    const coverTexts = [
-      document.querySelector('.cover-content .eyebrow'),
-      document.querySelector('.cover-content .cover-names'),
-      document.querySelector('.cover-content .cover-invitation')
-    ].filter(Boolean);
-
-    coverTexts.forEach((element, index) => {
-      element.style.setProperty('--cover-open-delay', `${index * 220}ms`);
-      element.classList.add('cover-open-text');
-    });
-
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => coverTexts.forEach((element) => element.classList.add('is-visible')));
-    });
-  };
-
-  if (welcomeGate && openInvitationButton) {
-    openInvitationButton.addEventListener('click', () => {
-      invitationOpened = true;
-      requestPlayback(true, true);
-
-      setButtonVisible(true);
-      revealCoverText();
-      document.body.classList.remove('invitation-locked');
-      welcomeGate.classList.add('is-opening');
-      window.scrollTo(0, 0);
-      window.setTimeout(() => welcomeGate.remove(), 950);
-    });
-  }
-
-  let autoPlayAttempted = false;
 
   const setButtonVisible = (isVisible) => {
     if (isVisible) {
@@ -102,49 +63,106 @@
     button.tabIndex = isVisible ? 0 : -1;
   };
 
+  const revealCoverText = () => {
+    const coverTexts = [
+      document.querySelector('.cover-content .eyebrow'),
+      document.querySelector('.cover-content .cover-names'),
+      document.querySelector('.cover-content .cover-invitation')
+    ].filter(Boolean);
+
+    coverTexts.forEach((element, index) => {
+      element.style.setProperty('--cover-open-delay', `${index * 220}ms`);
+      element.classList.add('cover-open-text');
+    });
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        coverTexts.forEach((element) => {
+          element.classList.add('is-visible');
+        });
+      });
+    });
+  };
+
+  // Initialize music in the OFF state on every page load.
+  audio.pause();
+  audio.currentTime = 0;
+
+  desiredPlaying = false;
+  setPlaybackState(false);
+  setButtonVisible(false);
+
+  // Open invitation and start music only after an explicit button click.
+  if (welcomeGate && openInvitationButton) {
+    openInvitationButton.addEventListener('click', () => {
+      if (invitationOpened) return;
+
+      invitationOpened = true;
+
+      requestPlayback(true);
+
+      setButtonVisible(true);
+      revealCoverText();
+
+      document.body.classList.remove('invitation-locked');
+      welcomeGate.classList.add('is-opening');
+
+      window.scrollTo(0, 0);
+
+      window.setTimeout(() => {
+        welcomeGate.remove();
+      }, 950);
+    });
+  } else {
+    // If the welcome screen is unavailable, keep music disabled.
+    invitationOpened = false;
+  }
+
+  // Play or pause music using the floating music button.
+  button.addEventListener('click', async () => {
+    if (!invitationOpened) return;
+
+    await requestPlayback(!desiredPlaying);
+  });
+
+  // Synchronize the button state with the audio element.
+  audio.addEventListener('play', () => {
+    if (desiredPlaying) {
+      setPlaybackState(true);
+    }
+  });
+
+  audio.addEventListener('pause', () => {
+    if (audio.paused && !desiredPlaying) {
+      setPlaybackState(false);
+    }
+  });
+
+  audio.addEventListener('ended', () => {
+    desiredPlaying = false;
+    setPlaybackState(false);
+  });
+
+  // Automatically show or hide the music button based on the cover section.
+  const coverSection = document.querySelector('.cover-section');
+
+  if ('IntersectionObserver' in window && coverSection) {
+    const coverObserver = new IntersectionObserver(([entry]) => {
+      const coverFillsScreen =
+        entry.isIntersecting && entry.intersectionRatio >= 0.5;
+
+      setButtonVisible(invitationOpened && !coverFillsScreen);
+    }, {
+      threshold: [0, 0.5]
+    });
+
+    coverObserver.observe(coverSection);
+  }
+
+  // Clean up the hiding animation class after the animation finishes.
   button.addEventListener('animationend', (event) => {
     if (event.animationName === 'music-button-fade-out') {
       button.classList.remove('is-hiding');
     }
   });
-
-  const startMusicOnce = () => {
-    if (autoPlayAttempted || userChangedPlayback) return;
-    autoPlayAttempted = true;
-    requestPlayback(true);
-  };
-
-  const removeFirstInteractionListeners = () => {
-    window.removeEventListener('pointerdown', startMusicOnFirstInteraction, true);
-    window.removeEventListener('keydown', startMusicOnFirstInteraction, true);
-  };
-
-  const startMusicOnFirstInteraction = (event) => {
-    if (document.body.classList.contains('invitation-locked')) return;
-    if (userChangedPlayback || !audio.paused) return;
-    if (event.target instanceof Element && event.target.closest('#music-toggle, #open-invitation, .gallery-grid, .collage-grid, #gallery-lightbox')) return;
-
-    requestPlayback(true).then(() => {
-      removeFirstInteractionListeners();
-    });
-  };
-
-  window.addEventListener('pointerdown', startMusicOnFirstInteraction, true);
-  window.addEventListener('keydown', startMusicOnFirstInteraction, true);
-
-  startMusicOnce();
-
-  const coverSection = document.querySelector('.cover-section');
-  if ('IntersectionObserver' in window && coverSection) {
-    const coverObserver = new IntersectionObserver(([entry]) => {
-      const coverFillsScreen = entry.isIntersecting && entry.intersectionRatio >= 0.5;
-      setButtonVisible(invitationOpened || !coverFillsScreen);
-
-      if (!coverFillsScreen) startMusicOnce();
-    }, { threshold: [0, 0.5] });
-
-    coverObserver.observe(coverSection);
-  } else {
-    setButtonVisible(true);
-  }
 })();
