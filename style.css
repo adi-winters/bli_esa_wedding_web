@@ -1169,7 +1169,7 @@ body.invitation-locked {
 
 .music-toggle {
   position: fixed;
-  z-index: 1100;
+  z-index: 9999;
   right: max(18px, env(safe-area-inset-right));
   bottom: max(18px, env(safe-area-inset-bottom));
   display: grid;
@@ -1195,12 +1195,7 @@ body.invitation-locked {
   visibility: visible;
   pointer-events: auto;
   transform: none;
-  animation: music-button-fade-in .45s ease both;
-}
-
-.music-toggle.is-hiding {
-  visibility: visible;
-  animation: music-button-fade-out .45s ease both;
+  animation: none;
 }
 
 .music-toggle:hover {
@@ -1253,22 +1248,9 @@ body.invitation-locked {
   }
 }
 
-@keyframes music-button-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes music-button-fade-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-
 /* Accessibility motion preference */
 @media (prefers-reduced-motion: reduce) {
-  .music-toggle.is-visible,
-  .music-toggle.is-hiding {
-    animation-duration: .01ms;
-  }
+  .music-toggle.is-visible { animation: none; }
 }
 
 /* Desktop responsive styles */

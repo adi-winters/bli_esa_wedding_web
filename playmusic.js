@@ -52,11 +52,9 @@
 
   const setButtonVisible = (isVisible) => {
     if (isVisible) {
-      button.classList.remove('is-hiding');
       button.classList.add('is-visible');
-    } else if (button.classList.contains('is-visible')) {
+    } else {
       button.classList.remove('is-visible');
-      button.classList.add('is-hiding');
     }
 
     button.setAttribute('aria-hidden', String(!isVisible));
@@ -160,10 +158,4 @@
   // Keep the music button visible after the invitation has been opened,
   // regardless of the current scroll position.
 
-  // Clean up the hiding animation class after the animation finishes.
-  button.addEventListener('animationend', (event) => {
-    if (event.animationName === 'music-button-fade-out') {
-      button.classList.remove('is-hiding');
-    }
-  });
 })();
