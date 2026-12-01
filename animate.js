@@ -11,14 +11,14 @@
 
   const coupleDelays = new Map([
     [document.querySelector('.couple-section .eyebrow'), 0],
-    [document.querySelector('.couple-section .couple-person:first-child .couple-role'), 100],
-    [document.querySelector('.couple-section .couple-person:first-child .couple-name'), 180],
-    [document.querySelector('.couple-section .couple-person:first-child .couple-family'), 240],
-    [document.querySelector('.couple-section .couple-and'), 180],
-    [document.querySelector('.couple-section .couple-person:last-child .couple-role'), 100],
-    [document.querySelector('.couple-section .couple-person:last-child .couple-name'), 180],
-    [document.querySelector('.couple-section .couple-person:last-child .couple-family'), 240],
-    [document.querySelector('.couple-section .hashtag'), 180]
+    [document.querySelector('.couple-section .couple-person:first-child .couple-role'), 180],
+    [document.querySelector('.couple-section .couple-person:first-child .couple-name'), 360],
+    [document.querySelector('.couple-section .couple-person:first-child .couple-family'), 540],
+    [document.querySelector('.couple-section .couple-and'), 720],
+    [document.querySelector('.couple-section .couple-person:last-child .couple-role'), 900],
+    [document.querySelector('.couple-section .couple-person:last-child .couple-name'), 1080],
+    [document.querySelector('.couple-section .couple-person:last-child .couple-family'), 1260],
+    [document.querySelector('.couple-section .hashtag'), 1440]
   ]);
 
   let galleryImageIndex = 0;
