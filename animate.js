@@ -5,6 +5,8 @@
   const bankAccounts = Array.from(document.querySelectorAll('.envelope-section .bank-account'));
   const galleryTargets = targets.filter((target) => target.matches('.gallery-grid img, .collage-grid img'));
   const envelopeTitle = document.querySelector('.envelope-section .section-title');
+  const coupleHashtag = document.querySelector('.couple-section .hashtag');
+  let coupleHashtagAnimationComplete = !coupleHashtag;
   let gallerySequenceStarted = false;
   let gallerySequenceComplete = galleryTargets.length === 0;
   let envelopeTitlePending = false;
@@ -76,6 +78,8 @@
   };
 
   const revealTarget = (target, currentObserver) => {
+    if (target.closest('.verse-section') && !coupleHashtagAnimationComplete) return;
+
     if (galleryTargets.includes(target)) {
       startGallerySequence(currentObserver);
       return;
@@ -113,6 +117,12 @@
       scrollCheckPending = false;
     });
   };
+
+  coupleHashtag?.addEventListener('animationend', (event) => {
+    if (event.animationName !== 'hashtag-fly-in') return;
+    coupleHashtagAnimationComplete = true;
+    scheduleViewportCheck();
+  });
 
   const handleScroll = () => {
     const now = performance.now();
