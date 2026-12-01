@@ -74,7 +74,7 @@
       reveal(envelopeTitle, observer);
     }
 
-    window.setTimeout(startNextGalleryReveal, 180);
+    window.setTimeout(startNextGalleryReveal, 120);
   };
 
   const startNextGalleryReveal = () => {

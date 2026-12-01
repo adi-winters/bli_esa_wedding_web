@@ -170,11 +170,11 @@ body.invitation-locked {
 }
 .gallery-fly-in {
   opacity: 0;
-  transform: translateY(44px);
+  transform: translateY(32px);
 }
 .gallery-fly-in.is-visible {
   opacity: 1;
-  animation: gallery-fly-in-from-bottom 420ms ease-out var(--fly-in-delay, 0ms) both;
+  animation: gallery-fly-in-from-bottom 620ms cubic-bezier(.22, 1, .36, 1) var(--fly-in-delay, 0ms) both;
 }
 .verse-section .gallery-title.fly-in.is-visible,
 .verse-section .hashtag.hashtag-fly-in.is-visible {
@@ -219,7 +219,7 @@ body.invitation-locked {
 @keyframes gallery-fly-in-from-bottom {
   from {
     opacity: 0;
-    transform: translateY(44px);
+    transform: translateY(32px);
   }
   to {
     opacity: 1;
