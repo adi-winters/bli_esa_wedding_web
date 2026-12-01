@@ -74,7 +74,7 @@
       reveal(envelopeTitle, observer);
     }
 
-    startNextGalleryReveal();
+    window.setTimeout(startNextGalleryReveal, 180);
   };
 
   const startNextGalleryReveal = () => {
@@ -135,9 +135,6 @@
   };
 
   let scrollCheckPending = false;
-  let previousScrollY = window.scrollY;
-  let previousScrollTime = performance.now();
-
   const scheduleViewportCheck = () => {
     if (scrollCheckPending) return;
     scrollCheckPending = true;
@@ -154,25 +151,6 @@
   });
 
   const handleScroll = () => {
-    const now = performance.now();
-    const currentScrollY = window.scrollY;
-    const elapsed = Math.max(now - previousScrollTime, 1);
-    const scrollSpeed = Math.abs(currentScrollY - previousScrollY) / elapsed;
-
-    if (scrollSpeed > 1.2) {
-      targets.forEach((target) => {
-        if (!target.matches('.gallery-grid img, .collage-grid img') || target.classList.contains('is-visible')) return;
-        const bounds = target.getBoundingClientRect();
-        if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
-
-        target.style.setProperty('--fly-in-delay', '0ms');
-        target.classList.add('fast-gallery-reveal');
-        revealTarget(target, observer);
-      });
-    }
-
-    previousScrollY = currentScrollY;
-    previousScrollTime = now;
     scheduleViewportCheck();
   };
 

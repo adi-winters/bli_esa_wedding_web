@@ -174,7 +174,7 @@ body.invitation-locked {
 }
 .gallery-fly-in.is-visible {
   opacity: 1;
-  animation: gallery-fly-in-from-bottom 320ms ease-out var(--fly-in-delay, 0ms) both;
+  animation: gallery-fly-in-from-bottom 420ms ease-out var(--fly-in-delay, 0ms) both;
 }
 .verse-section .gallery-title.fly-in.is-visible,
 .verse-section .hashtag.hashtag-fly-in.is-visible {
@@ -205,10 +205,6 @@ body.invitation-locked {
 .fly-in-from-right.is-visible {
   opacity: 1;
   animation: fly-in-from-right 950ms cubic-bezier(.22, .61, .36, 1) var(--fly-in-delay, 0ms) both;
-}
-.gallery-fly-in.fast-gallery-reveal.is-visible {
-  animation-duration: 90ms !important;
-  animation-delay: 0ms !important;
 }
 @keyframes fly-in-from-bottom {
   from {
