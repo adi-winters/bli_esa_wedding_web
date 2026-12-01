@@ -13,6 +13,6 @@
     // Keep the literal URL segment if it contains malformed percent encoding.
   }
 
-  const name = new URLSearchParams(window.location.search).get('nama') || decodedRouteName;
+  const name = new URLSearchParams(window.location.search).get('untuk') || decodedRouteName;
   if (name.trim()) recipientName.textContent = name.trim();
 })();
