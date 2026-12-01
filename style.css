@@ -556,7 +556,82 @@ body.invitation-locked {
   transform: translateY(8px);
 }
 .couple-section .hashtag {
-  margin-top: 24px;
+  margin-top: 0;
+  padding-top: 24px;
+}
+
+/* Give the couple details clear top and bottom anchors on desktop. */
+@media (min-width: 1024px) {
+  .cover-photo,
+  .couple-section .couple-background {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .cover-content {
+    padding: clamp(56px, 8vh, 100px) 32px;
+  }
+
+  .cover-names {
+    font-size: clamp(88px, 8vw, 132px);
+  }
+
+  .cover-invitation {
+    max-width: 900px;
+    font-size: clamp(23px, 1.8vw, 30px);
+    line-height: 1.7;
+  }
+
+  .cover-invitation .name-invitator {
+    font-size: clamp(32px, 2.4vw, 42px);
+  }
+
+  .cover-photo {
+    object-position: center 48%;
+  }
+
+  .couple-section {
+    padding: clamp(36px, 5vh, 64px) 48px;
+  }
+
+  .couple-section .section-container {
+    min-height: calc(100svh - clamp(72px, 10vh, 128px));
+    max-width: 1200px;
+  }
+
+  .couple-section .eyebrow {
+    margin: 0;
+    font-size: clamp(34px, 3vw, 46px);
+  }
+
+  .couple-details {
+    width: min(100%, 900px);
+  }
+
+  .couple-role {
+    font-size: 19px;
+  }
+
+  .couple-name {
+    margin-bottom: 12px;
+    font-size: clamp(38px, 3.3vw, 52px);
+  }
+
+  .couple-family {
+    margin-top: 0;
+    font-size: clamp(21px, 1.7vw, 26px);
+    line-height: 1.5;
+  }
+
+  .couple-and {
+    margin: 0;
+    font-size: 30px;
+  }
+
+  .couple-section .hashtag {
+    padding-top: 16px;
+    font-size: 24px;
+  }
 }
 
 /* 04 — Verse and gallery */
@@ -1187,6 +1262,44 @@ body.invitation-locked {
   }
 }
 
+@media (min-width: 1024px) {
+  .cover-section::before,
+  .couple-section::before {
+    position: absolute;
+    z-index: -1;
+    inset: -24px;
+    background-position: center;
+    background-size: cover;
+    filter: blur(20px) brightness(.72);
+    transform: scale(1.04);
+    content: "";
+  }
+
+  .cover-section::before {
+    background-image: url("image/optimized/halaman1.webp");
+  }
+
+  .couple-section::before {
+    background-image: url("image/optimized/halaman3.webp");
+  }
+
+  .cover-photo,
+  .couple-section .couple-background {
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .couple-section .section-container {
+    min-height: calc(100svh - 2 * clamp(36px, 5vh, 64px));
+  }
+}
+
+/* Keep the photos full bleed and scale couple typography with screen height. */
+.cover-photo,
+.couple-section .couple-background {
+  object-fit: cover;
+}
+
 .gallery-lightbox {
   position: fixed;
   z-index: 2000;
@@ -1695,16 +1808,1421 @@ a.maps-button:focus-visible {
   *::before,
   *::after {
     scroll-behavior: auto !important;
-    animation-delay: 0s !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
+}
 
-  .gallery-fly-in.fast-gallery-reveal.is-visible {
-    animation-delay: 0s !important;
-    animation-duration: .01ms !important;
+@media (min-width: 1024px) {
+  .couple-section .section-container {
+    min-height: calc(100svh - 2 * clamp(36px, 5vh, 64px));
+  }
+
+  .couple-section .eyebrow {
+    font-size: clamp(32px, min(3vw, 4.2vh), 48px);
+  }
+
+  .couple-section .couple-role {
+    font-size: clamp(17px, min(1.5vw, 2.2vh), 23px);
+  }
+
+  .couple-section .couple-name {
+    font-size: clamp(34px, min(3.3vw, 5vh), 58px);
+  }
+
+  .couple-section .couple-family {
+    font-size: clamp(19px, min(1.8vw, 2.8vh), 30px);
+  }
+
+  .couple-section .couple-and {
+    font-size: clamp(24px, 3vh, 34px);
+  }
+
+  .couple-section .hashtag {
+    font-size: clamp(20px, min(1.8vw, 2.7vh), 28px);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .couple-section {
+    padding: 16px;
+  }
+
+  .couple-section .section-container {
+    display: grid;
+    min-height: calc(100svh - 32px);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .couple-section .eyebrow {
+    margin: 0;
+    font-size: clamp(22px, min(7vw, 3.2svh), 31px);
+  }
+
+  .couple-section .couple-details {
+    min-height: 0;
+    justify-content: space-between;
+    padding-top: clamp(16px, 3svh, 30px);
+  }
+
+  .couple-section .couple-role {
+    margin-bottom: 4px;
+    font-size: clamp(14px, min(4.6vw, 2svh), 19px);
+  }
+
+  .couple-section .couple-name {
+    margin-bottom: 8px;
+    font-size: clamp(23px, min(8vw, 3.5svh), 34px);
+    line-height: 1.12;
+  }
+
+  .couple-section .couple-family {
+    margin-top: 0;
+    font-size: clamp(16px, min(5.3vw, 2.15svh), 21px);
+    line-height: 1.4;
+  }
+
+  .couple-section .couple-and {
+    align-self: center;
+    margin: 0;
+    font-size: clamp(18px, min(6.4vw, 2.6svh), 25px);
+  }
+
+  .couple-section .hashtag {
+    margin: 0 0 4px;
+    padding-top: clamp(10px, 2svh, 20px);
+    font-size: clamp(16px, min(5.6vw, 2.3svh), 22px);
+  }
+}
+
+.couple-section .couple-and {
+  margin-block: clamp(2px, .5svh, 7px);
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .couple-section .eyebrow {
+    font-size: clamp(27px, min(3.6vw, 4svh), 38px);
+  }
+
+  .couple-section .couple-role {
+    font-size: clamp(16px, min(2.2vw, 2.4svh), 22px);
+  }
+
+  .couple-section .couple-name {
+    font-size: clamp(29px, min(4.2vw, 4.8svh), 43px);
+  }
+
+  .couple-section .couple-family {
+    font-size: clamp(18px, min(2.4vw, 2.8svh), 25px);
+  }
+
+  .couple-section .hashtag {
+    font-size: clamp(19px, min(2.4vw, 2.6svh), 25px);
+  }
+}
+
+@media (max-width: 767.98px) and (max-height: 520px) and (orientation: landscape) {
+  .couple-section .eyebrow {
+    font-size: clamp(18px, 4.5svh, 23px);
+  }
+
+  .couple-section .couple-role {
+    font-size: clamp(12px, 3.2svh, 15px);
+  }
+
+  .couple-section .couple-name {
+    font-size: clamp(18px, 5svh, 25px);
+  }
+
+  .couple-section .couple-family {
+    font-size: clamp(12px, 3.3svh, 16px);
+  }
+
+  .couple-section .hashtag {
+    font-size: clamp(14px, 3.6svh, 18px);
+  }
+
+  .couple-section .couple-and {
+    margin-block: clamp(1px, .3svh, 3px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .couple-section {
+    padding: 24px;
+  }
+
+  .couple-section .section-container {
+    display: grid;
+    width: 100%;
+    max-width: 820px;
+    min-height: calc(100svh - 48px);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .couple-section .eyebrow {
+    margin: 0;
+    font-size: clamp(32px, min(4.5vw, 4.5svh), 46px);
+  }
+
+  .couple-section .couple-details {
+    min-height: 0;
+    width: 100%;
+    justify-content: space-between;
+    padding-top: clamp(20px, 3svh, 36px);
+  }
+
+  .couple-section .couple-role {
+    margin-bottom: 6px;
+    font-size: clamp(18px, min(2.6vw, 2.7svh), 25px);
+  }
+
+  .couple-section .couple-name {
+    margin-bottom: 10px;
+    font-size: clamp(34px, min(5.2vw, 5svh), 52px);
+    line-height: 1.12;
+  }
+
+  .couple-section .couple-family {
+    margin-top: 0;
+    font-size: clamp(20px, min(3.1vw, 3.2svh), 30px);
+    line-height: 1.4;
+  }
+
+  .couple-section .couple-and {
+    align-self: center;
+    margin-block: clamp(2px, .5svh, 7px);
+    font-size: clamp(24px, 3.2svh, 34px);
+  }
+
+  .couple-section .hashtag {
+    margin: 0 0 4px;
+    padding-top: clamp(12px, 2svh, 22px);
+    font-size: clamp(21px, min(2.8vw, 2.8svh), 28px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) and (max-height: 600px) and (orientation: landscape) {
+  .couple-section {
+    padding: 12px 24px;
+  }
+
+  .couple-section .section-container {
+    min-height: calc(100svh - 24px);
+  }
+
+  .couple-section .eyebrow {
+    font-size: clamp(24px, 4.5svh, 29px);
+  }
+
+  .couple-section .couple-details {
+    padding-top: 8px;
+  }
+
+  .couple-section .couple-role {
+    margin-bottom: 2px;
+    font-size: clamp(14px, 2.5svh, 17px);
+  }
+
+  .couple-section .couple-name {
+    margin-bottom: 4px;
+    font-size: clamp(26px, 5svh, 32px);
+  }
+
+  .couple-section .couple-family {
+    font-size: clamp(16px, 3.1svh, 20px);
+  }
+
+  .couple-section .hashtag {
+    padding-top: 6px;
+    font-size: clamp(17px, 2.8svh, 20px);
+  }
+}
+
+@media (min-width: 768px) {
+  .welcome-gate {
+    isolation: isolate;
+  }
+
+  .welcome-gate::before {
+    position: absolute;
+    z-index: -1;
+    inset: -24px;
+    background: url("image/optimized/coverpertama.webp") center / cover no-repeat;
+    filter: blur(20px) brightness(.72);
+    transform: scale(1.04);
+    content: "";
+  }
+
+  .welcome-photo {
+    object-fit: contain;
+    object-position: center;
+    transform: none;
+  }
+
+  .cover-section::before {
+    position: absolute;
+    z-index: -1;
+    inset: -24px;
+    background: url("image/optimized/halaman1.webp") center / cover no-repeat;
+    filter: blur(20px) brightness(.72);
+    transform: scale(1.04);
+    content: "";
+  }
+
+  .cover-photo {
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .cover-content {
+    padding-top: clamp(42px, 7svh, 76px);
+    padding-bottom: clamp(28px, 5svh, 56px);
+  }
+
+  .cover-names {
+    max-width: 100%;
+    font-size: clamp(56px, min(4.3vw, 7svh), 76px);
+    letter-spacing: -.06em;
+    white-space: nowrap;
+  }
+
+  .cover-invitation {
+    font-size: clamp(18px, min(1.8vw, 2.5svh), 26px);
+  }
+
+  .cover-invitation .name-invitator {
+    font-size: clamp(25px, min(2.4vw, 3.5svh), 38px);
+  }
+
+  .couple-section::before {
+    position: absolute;
+    z-index: -1;
+    inset: -24px;
+    background: url("image/optimized/halaman3.webp") center / cover no-repeat;
+    filter: blur(20px) brightness(.72);
+    transform: scale(1.04);
+    content: "";
+  }
+
+  .couple-section .couple-background {
+    object-fit: contain;
+    object-position: center;
+  }
+
+}
+
+@media (min-width: 1024px) {
+  .couple-section .couple-background {
+    object-fit: contain;
+    object-position: center;
+  }
+}
+
+.closing-blessing-photo {
+  height: clamp(260px, 65svh, 640px);
+  object-position: center 58%;
+}
+
+@media (max-width: 767.98px) {
+  .closing-photo-frame {
+    display: block;
+    left: 50%;
+    width: 100vw;
+    max-width: none;
+    height: clamp(200px, 58vw, 223px);
+    margin: 0;
+    overflow: hidden;
+    transform: translateX(-50%);
+  }
+
+  .closing-photo-frame::before {
+    display: none;
+  }
+
+  .closing-blessing-photo {
+    display: block;
+    width: 100vw;
+    max-width: none;
+    height: clamp(200px, 58vw, 223px);
+    object-fit: cover;
+    object-position: center 70%;
+    margin: 0;
+    transform: scale(1.06);
+    transform-origin: center 70%;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .closing-photo-frame {
+    left: 50%;
+    width: 100vw;
+    max-width: none;
+    height: clamp(200px, 58vw, 223px);
+    margin: 0;
+    transform: translateX(-50%);
+  }
+
+  .closing-photo-frame::before {
+    display: none;
+  }
+
+  .closing-blessing-photo {
+    display: block;
+    width: 100vw;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+    object-position: center 85%;
+    transform: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .closing-blessing-photo {
+    position: relative;
+    left: 50%;
+    display: block;
+    width: 100vw;
+    max-width: none;
+    height: clamp(200px, 55vw, 220px);
+    margin: 20px 0 0;
+    object-fit: cover;
+    object-position: center 70%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 768px) {
+  .closing-photo-frame {
+    position: relative;
+    left: 50%;
+    display: grid;
+    width: 100vw;
+    max-width: none;
+    height: clamp(220px, 32svh, 360px);
+    place-items: center;
+    margin: 20px 0 0;
+    overflow: hidden;
+    isolation: isolate;
+    transform: translateX(-50%);
+  }
+
+  .closing-photo-frame::before {
+    position: absolute;
+    z-index: -1;
+    inset: -24px;
+    background: url("image/optimized/halamanterakhir.webp") center / cover no-repeat;
+    filter: blur(20px) brightness(.72);
+    transform: scale(1.04);
+    content: "";
+  }
+
+  .closing-blessing-photo {
+    position: relative;
+    z-index: 1;
+    left: auto;
+    width: auto;
+    max-width: min(100vw, 540px);
+    height: 100%;
+    margin: 0;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: center 70%;
+    transform: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .closing-photo-frame {
+    display: contents;
+  }
+
+  .closing-photo-frame::before {
+    display: none;
+  }
+}
+
+/* Match the attached stylesheet's full-width closing photo treatment. */
+.closing-blessing-photo {
+  display: block;
+  position: relative;
+  left: auto;
+  width: 100vw;
+  height: clamp(220px, 48vw, 420px);
+  max-width: none;
+  margin-top: 20px;
+  margin-right: calc(50% - 50vw);
+  margin-bottom: 0;
+  margin-left: calc(50% - 50vw);
+  object-fit: cover;
+  object-position: center 70%;
+  transform: none;
+}
+
+/* Keep the gallery on the same narrow, portrait canvas at every large width. */
+.verse-section .gallery-grid,
+.verse-section .collage-grid {
+  position: relative;
+  left: 50%;
+  width: min(calc(100vw - 40px), 430px);
+  max-width: 430px;
+  margin-right: 0;
+  margin-left: 0;
+  transform: translateX(-50%);
+}
+
+.verse-section .gallery-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.verse-section .gallery-grid img {
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+
+.closing-photo-frame {
+  position: relative;
+  left: 50%;
+  display: grid;
+  width: 100vw;
+  max-width: none;
+  height: 223px;
+  place-items: center;
+  margin: 20px 0 0;
+  overflow: hidden;
+  isolation: isolate;
+  transform: translateX(-50%);
+}
+
+.envelope-section {
+  padding-bottom: 0;
+}
+
+.closing-photo-frame::before {
+  position: absolute;
+  z-index: -1;
+  inset: -24px;
+  background: url("image/optimized/halamanterakhir.webp") center / cover no-repeat;
+  filter: blur(20px) brightness(.72);
+  transform: scale(1.04);
+  content: "";
+}
+
+.closing-blessing-photo {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 334px);
+  max-width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+@media (min-width: 576px) {
+  .verse-section .collage-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: clamp(170px, 34vw, 230px) clamp(150px, 32vw, 210px) clamp(110px, 24vw, 150px);
+  }
+
+  .verse-section .collage-large {
+    grid-column: span 4;
+  }
+
+  .verse-section .collage-small,
+  .verse-section .collage-bottom {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .welcome-photo {
+    top: 0;
+    bottom: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    object-position: center;
+    transform: none;
+  }
+
+  .welcome-eyebrow {
+    top: 6%;
+    font-size: clamp(18px, min(2vw, 2.6svh), 26px);
+  }
+
+  .welcome-names {
+    top: 11%;
+    font-size: clamp(50px, min(6vw, 7svh), 76px);
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .closing-photo-frame {
+    left: 50%;
+    width: 100vw;
+    max-width: none;
+    height: clamp(200px, 58vw, 223px);
+    margin: 0;
+    transform: translateX(-50%);
+  }
+
+  .closing-photo-frame::before {
+    display: none;
+  }
+
+  .closing-blessing-photo {
+    display: block;
+    width: 100vw;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+    object-position: center 85%;
+    transform: none;
   }
 }
 
 
+
+@media (max-width: 767.98px) {
+  .closing-blessing-photo {
+    position: relative;
+    left: 50%;
+    display: block;
+    width: 100vw;
+    max-width: none;
+    height: clamp(200px, 55vw, 220px);
+    margin: 20px 0 0;
+    object-fit: cover;
+    object-position: center 70%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 768px) {
+  .closing-photo-frame {
+    position: relative;
+    left: 50%;
+    display: grid;
+    width: 100vw;
+    max-width: none;
+    height: clamp(220px, 32svh, 360px);
+    place-items: center;
+    margin: 20px 0 0;
+    overflow: hidden;
+    isolation: isolate;
+    transform: translateX(-50%);
+  }
+
+  .closing-photo-frame::before {
+    position: absolute;
+    z-index: -1;
+    inset: -24px;
+    background: url("image/optimized/halamanterakhir.webp") center / cover no-repeat;
+    filter: blur(20px) brightness(.72);
+    transform: scale(1.04);
+    content: "";
+  }
+
+  .closing-blessing-photo {
+    position: relative;
+    z-index: 1;
+    left: auto;
+    width: auto;
+    max-width: min(100vw, 540px);
+    height: 100%;
+    margin: 0;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: center 70%;
+    transform: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .closing-photo-frame {
+    display: contents;
+  }
+
+  .closing-photo-frame::before {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .closing-photo-frame {
+    height: clamp(280px, 42svh, 420px);
+  }
+
+  .closing-blessing-photo {
+    max-width: min(100vw, 630px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .closing-photo-frame {
+    height: clamp(360px, 55svh, 560px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .closing-photo-frame {
+    height: clamp(480px, 65svh, 680px);
+  }
+
+  .closing-blessing-photo {
+    object-position: center 80%;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .closing-blessing-photo {
+    object-position: center 50%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .closing-blessing-photo {
+    object-position: center 50%;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .closing-blessing-photo {
+    object-position: center 80%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .closing-photo-frame {
+    height: clamp(360px, 55svh, 620px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .closing-blessing-photo {
+    transform: translateY(-30%);
+  }
+}
+
+@media (min-width: 1024px) {
+  .closing-blessing-photo {
+    height: 115%;
+    transform: translateY(-17%);
+  }
+}
+
+@media (min-width: 1024px) {
+  .closing-photo-frame::before {
+    inset: auto -24px auto;
+    top: -17%;
+    height: 115%;
+    background-position: center 50%;
+  }
+
+  .closing-blessing-photo {
+    align-self: start;
+    transform: translateY(-17%);
+  }
+}
+
+@media (min-width: 1024px) {
+  .closing-photo-frame::before {
+    top: -17%;
+    height: 117%;
+  }
+
+  .closing-blessing-photo {
+    height: 117%;
+    transform: translateY(-14.5%);
+  }
+}
+
+@media (min-width: 1024px) {
+  .verse-section .gallery-grid img {
+    height: clamp(300px, 38vh, 440px);
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+
+  .verse-section .collage-grid {
+    grid-template-rows: 300px 260px 180px;
+  }
+
+  .verse-section .collage-grid img {
+    object-fit: contain;
+  }
+}
+
+@media (min-width: 1024px) {
+  .verse-section .gallery-grid img {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .verse-section .collage-grid img {
+    object-fit: cover;
+  }
+}
+
+/* Tablet-only refinements. Phone and desktop rules keep their existing layouts. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .welcome-eyebrow {
+    top: 5%;
+    font-size: clamp(26px, 3.8vw, 34px);
+  }
+
+  .welcome-names {
+    top: 12%;
+    font-size: clamp(62px, 8vw, 82px);
+  }
+
+  .welcome-button {
+    bottom: 7%;
+    padding: 17px 36px;
+    font-size: clamp(20px, 2.8vw, 24px);
+  }
+
+  .cover-section .eyebrow {
+    font-size: clamp(32px, 4.2vw, 40px);
+  }
+
+  .cover-names {
+    font-size: clamp(72px, 8.5vw, 92px);
+  }
+
+  .cover-invitation {
+    font-size: clamp(22px, 2.8vw, 27px);
+    line-height: 1.55;
+  }
+
+  .cover-invitation .name-invitator {
+    font-size: clamp(30px, 3.8vw, 38px);
+  }
+
+  .opening-section .opening-copy,
+  .opening-section .event-intro,
+  .envelope-section .opening-copy,
+  .translation {
+    font-size: clamp(22px, 2.8vw, 27px);
+    line-height: 1.65;
+  }
+
+  .event-venue h3,
+  .gallery-title,
+  .envelope-section .section-title {
+    font-size: clamp(30px, 4vw, 38px);
+  }
+
+  .event-venue p,
+  .event-time,
+  .bank-account {
+    font-size: clamp(20px, 2.8vw, 26px);
+  }
+
+  .couple-section .eyebrow {
+    font-size: clamp(34px, 4.5vw, 46px);
+  }
+
+  .couple-section .couple-role {
+    font-size: clamp(19px, 2.8vw, 25px);
+  }
+
+  .couple-section .couple-name {
+    font-size: clamp(38px, 5vw, 52px);
+  }
+
+  .couple-section .couple-family {
+    font-size: clamp(21px, 3.1vw, 30px);
+  }
+
+  .verse-section .gallery-grid,
+  .verse-section .collage-grid {
+    left: 50%;
+    width: min(calc(100vw - 32px), 720px);
+    max-width: none;
+    margin-right: 0;
+    margin-left: 0;
+    transform: translateX(-50%);
+  }
+
+  .verse-section .gallery-grid img {
+    height: clamp(280px, 40vw, 380px);
+  }
+
+  .verse-section .collage-grid {
+    grid-template-rows: clamp(220px, 34vw, 320px) clamp(200px, 31vw, 290px) clamp(140px, 23vw, 210px);
+  }
+
+  .closing-photo-frame {
+    position: relative;
+    left: 50%;
+    display: block;
+    width: 100vw;
+    max-width: none;
+    height: clamp(280px, 42vw, 380px);
+    margin: 20px 0 0;
+    overflow: hidden;
+    transform: translateX(-50%);
+  }
+
+  .closing-photo-frame::before {
+    display: none;
+  }
+
+  .closing-blessing-photo {
+    position: relative;
+    left: 50%;
+    display: block;
+    width: 100vw;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+    object-position: center 70%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .welcome-eyebrow {
+    top: 5%;
+  }
+
+  .welcome-names {
+    top: 9%;
+  }
+
+  .welcome-button {
+    padding: 21px 44px;
+    font-size: clamp(24px, 3.2vw, 30px);
+  }
+
+  .cover-invitation {
+    font-size: clamp(26px, 3.2vw, 34px);
+    line-height: 1.5;
+  }
+
+  .cover-invitation .name-invitator {
+    font-size: clamp(38px, 4.5vw, 46px);
+  }
+
+  .opening-section {
+    min-height: 0;
+    align-items: flex-start;
+    padding: clamp(28px, 4svh, 44px) 24px;
+  }
+
+  .opening-section .section-container {
+    width: 100%;
+    max-width: 820px;
+  }
+
+  .om-swastyastu-image {
+    width: min(160px, 20vw);
+    margin-bottom: 16px;
+  }
+
+  .opening-section .eyebrow {
+    font-size: clamp(32px, 4vw, 40px);
+  }
+
+  .opening-section .opening-copy,
+  .opening-section .event-intro,
+  .envelope-section .opening-copy,
+  .translation {
+    max-width: 760px;
+    font-size: clamp(25px, 3.2vw, 33px);
+    line-height: 1.5;
+  }
+
+  .event-panel {
+    width: min(100%, 700px);
+    min-height: clamp(350px, 42svh, 440px);
+    grid-template-columns: 32% minmax(0, 1fr);
+    margin-top: 24px;
+  }
+
+  .event-panel .event-month,
+  .event-panel .event-year {
+    font-size: clamp(22px, 2.8vw, 29px);
+  }
+
+  .event-panel .event-date strong {
+    font-size: clamp(108px, 15vw, 158px);
+  }
+
+  .event-details .event-time {
+    padding: 18px 8px;
+    font-size: clamp(24px, 3.2vw, 34px);
+  }
+
+  .event-venue {
+    padding: 18px 12px;
+  }
+
+  .event-venue h3 {
+    font-size: clamp(34px, 4.2vw, 43px);
+  }
+
+  .event-venue p {
+    font-size: clamp(22px, 2.8vw, 29px);
+  }
+
+  .event-intro {
+    margin-top: 24px;
+  }
+
+  .couple-section .eyebrow {
+    font-size: clamp(38px, 4.8vw, 48px);
+  }
+
+  .couple-section .couple-role {
+    font-size: clamp(21px, 2.9vw, 27px);
+  }
+
+  .couple-section .couple-name {
+    font-size: clamp(42px, 5.4vw, 56px);
+  }
+
+  .couple-section .couple-family {
+    font-size: clamp(23px, 3.2vw, 31px);
+  }
+
+  .couple-section .hashtag {
+    font-size: clamp(22px, 3vw, 29px);
+  }
+
+  .verse,
+  .verse-source {
+    font-size: clamp(23px, 3vw, 30px);
+  }
+
+  .gallery-title,
+  .envelope-section .section-title {
+    font-size: clamp(34px, 4.2vw, 43px);
+  }
+
+  .bank-account {
+    font-size: clamp(22px, 2.9vw, 30px);
+  }
+
+  .verse-section .gallery-grid img {
+    height: clamp(360px, 48vw, 500px);
+  }
+
+  .verse-section .collage-grid {
+    grid-template-rows: clamp(260px, 38vw, 360px) clamp(230px, 34vw, 320px) clamp(160px, 25vw, 230px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .opening-section .section-container .event-panel {
+    width: min(100%, 700px);
+    min-height: clamp(350px, 42svh, 440px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .welcome-eyebrow {
+    font-size: clamp(28px, 4.2vw, 38px);
+  }
+
+  .welcome-names {
+    font-size: clamp(68px, 9vw, 90px);
+  }
+
+  .cover-section .eyebrow {
+    font-size: clamp(36px, 4.8vw, 46px);
+  }
+
+  .cover-names {
+    font-size: clamp(78px, 9vw, 98px);
+  }
+
+  .cover-invitation {
+    font-size: clamp(28px, 3.6vw, 36px);
+  }
+
+  .cover-invitation .name-invitator {
+    font-size: clamp(42px, 5vw, 52px);
+  }
+
+  .opening-section .eyebrow {
+    font-size: clamp(36px, 4.6vw, 46px);
+  }
+
+  .opening-section .opening-copy,
+  .opening-section .event-intro,
+  .envelope-section .opening-copy,
+  .translation {
+    font-size: clamp(28px, 3.6vw, 36px);
+  }
+
+  .event-panel .event-month,
+  .event-panel .event-year {
+    font-size: clamp(25px, 3.2vw, 32px);
+  }
+
+  .event-panel .event-date strong {
+    font-size: clamp(126px, 17vw, 174px);
+  }
+
+  .event-details .event-time {
+    font-size: clamp(27px, 3.6vw, 37px);
+  }
+
+  .event-venue h3 {
+    font-size: clamp(38px, 4.8vw, 48px);
+  }
+
+  .event-venue p {
+    font-size: clamp(25px, 3.2vw, 32px);
+  }
+
+  .couple-section .eyebrow {
+    font-size: clamp(42px, 5.2vw, 54px);
+  }
+
+  .couple-section .couple-role {
+    font-size: clamp(23px, 3.2vw, 30px);
+  }
+
+  .couple-section .couple-name {
+    font-size: clamp(46px, 6vw, 62px);
+  }
+
+  .couple-section .couple-family {
+    font-size: clamp(25px, 3.6vw, 34px);
+  }
+
+  .couple-section .hashtag {
+    font-size: clamp(24px, 3.3vw, 32px);
+  }
+
+  .verse {
+    font-size: clamp(26px, 3.4vw, 34px);
+  }
+
+  .verse-source {
+    font-size: clamp(21px, 2.8vw, 28px);
+  }
+
+  .gallery-title,
+  .envelope-section .section-title {
+    font-size: clamp(36px, 4.8vw, 46px);
+  }
+
+  .bank-account {
+    font-size: clamp(24px, 3.2vw, 32px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .welcome-eyebrow { font-size: clamp(30px, 4.4vw, 40px); }
+  .welcome-names { font-size: clamp(74px, 9.5vw, 96px); }
+  .welcome-button {
+    padding: 23px 48px;
+    font-size: clamp(27px, 3.5vw, 33px);
+  }
+
+  .cover-section .eyebrow { font-size: clamp(40px, 5vw, 50px); }
+  .cover-names { font-size: clamp(86px, 9.5vw, 106px); }
+  .cover-invitation { font-size: clamp(31px, 3.8vw, 39px); }
+  .cover-invitation .name-invitator { font-size: clamp(46px, 5.4vw, 56px); }
+
+  .opening-section .eyebrow { font-size: clamp(38px, 4.8vw, 48px); }
+  .opening-section .opening-copy,
+  .opening-section .event-intro,
+  .envelope-section .opening-copy,
+  .translation {
+    font-size: clamp(30px, 3.8vw, 39px);
+    line-height: 1.45;
+  }
+
+  .opening-section .section-container .event-panel {
+    min-height: clamp(390px, 48svh, 490px);
+  }
+  .event-panel .event-month,
+  .event-panel .event-year { font-size: clamp(28px, 3.5vw, 36px); }
+  .event-panel .event-date strong { font-size: clamp(136px, 18vw, 184px); }
+  .event-details .event-time { font-size: clamp(31px, 3.9vw, 40px); }
+  .event-venue h3 { font-size: clamp(42px, 5.2vw, 52px); }
+  .event-venue p { font-size: clamp(28px, 3.5vw, 36px); }
+  .maps-button { font-size: clamp(19px, 2.5vw, 24px); }
+
+  .couple-section .eyebrow { font-size: clamp(46px, 5.6vw, 58px); }
+  .couple-section .couple-role { font-size: clamp(26px, 3.4vw, 34px); }
+  .couple-section .couple-name { font-size: clamp(50px, 6.4vw, 66px); }
+  .couple-section .couple-family { font-size: clamp(28px, 3.8vw, 38px); }
+  .couple-section .couple-and { font-size: clamp(30px, 4vw, 40px); }
+  .couple-section .hashtag { font-size: clamp(29px, 4vw, 38px); }
+
+  .verse { font-size: clamp(30px, 3.8vw, 38px); }
+  .verse-source { font-size: clamp(24px, 3vw, 31px); }
+  .gallery-title,
+  .envelope-section .section-title { font-size: clamp(40px, 5vw, 50px); }
+  .bank-account { font-size: clamp(26px, 3.4vw, 35px); }
+  .closing-blessing { font-size: clamp(30px, 3.8vw, 38px); }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .couple-section .hashtag {
+    font-size: clamp(36px, 5vw, 46px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .couple-section .hashtag {
+    font-size: clamp(29px, 4vw, 38px);
+  }
+
+  .verse-section .hashtag {
+    font-size: clamp(30px, 4vw, 38px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .bank-account > span {
+    font-size: clamp(30px, 3.8vw, 38px);
+    line-height: 1.25;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .envelope-section .bank-card {
+    width: min(100%, 560px);
+  }
+
+  .bank-account > span {
+    font-size: clamp(32px, 4vw, 40px);
+    line-height: 1.25;
+  }
+
+  .bank-account > strong {
+    font-size: clamp(32px, 4vw, 40px);
+  }
+
+  .bank-account .copy-bank-button {
+    padding: 14px 24px;
+    font-size: clamp(22px, 2.8vw, 28px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .envelope-section .bank-underline {
+    height: 3px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .envelope-section .bank-underline {
+    position: relative;
+    left: auto;
+    width: 100vw;
+    height: 3px;
+    margin: 20px calc(50% - 50vw) 0;
+    transform: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .envelope-section .bank-underline {
+    position: static;
+    width: min(100%, 400px);
+    height: 3px;
+    margin: 20px auto 0;
+    transform: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .opening-section {
+    min-height: 0;
+    height: auto;
+  }
+
+  .opening-section .section-container {
+    min-height: 0;
+  }
+
+  .opening-section .section-container .event-panel {
+    min-height: clamp(300px, 34svh, 360px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .event-venue .maps-button {
+    padding: 14px 26px;
+    font-size: clamp(26px, 3.4vw, 34px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .envelope-section .bank-card {
+    width: min(100%, 620px);
+  }
+
+  .bank-account > span {
+    font-size: clamp(36px, 4.4vw, 44px);
+  }
+
+  .bank-account > strong {
+    font-size: clamp(36px, 4.4vw, 44px);
+  }
+
+  .bank-account .copy-bank-button {
+    padding: 16px 30px;
+    font-size: clamp(26px, 3.2vw, 33px);
+  }
+
+  .closing-photo-frame {
+    height: clamp(380px, 50vw, 520px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .closing-photo-frame {
+    height: clamp(420px, 54vw, 560px);
+  }
+}
+
+/* Taller gallery previews at each responsive size; the grid arrangement is unchanged. */
+@media (max-width: 767.98px) {
+  .verse-section .gallery-grid img {
+    height: clamp(210px, 58vw, 280px);
+  }
+
+  .verse-section .collage-grid {
+    grid-template-rows: clamp(200px, 62vw, 300px) clamp(180px, 54vw, 270px) clamp(130px, 36vw, 180px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .verse-section .gallery-grid img {
+    height: clamp(420px, 54vw, 560px);
+  }
+
+  .verse-section .collage-grid {
+    grid-template-rows: clamp(300px, 42vw, 390px) clamp(270px, 38vw, 350px) clamp(180px, 28vw, 250px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .verse-section .gallery-grid img {
+    height: clamp(380px, 45svh, 540px);
+  }
+
+  .verse-section .collage-grid {
+    grid-template-rows: 360px 320px 220px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .verse-section .gallery-grid,
+  .verse-section .collage-grid {
+    width: min(calc(100vw - 80px), 960px);
+    max-width: 960px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .verse-section .collage-grid {
+    grid-template-rows: clamp(360px, 48vw, 480px) clamp(320px, 42vw, 420px) clamp(220px, 31vw, 310px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .verse-section .collage-grid {
+    grid-template-rows: 480px 420px 300px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .verse-section .collage-grid {
+    grid-template-rows: clamp(360px, 48vw, 480px) clamp(400px, 52vw, 540px) clamp(300px, 40vw, 410px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .verse-section .collage-grid {
+    grid-template-rows: 480px 540px 400px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .couple-section .couple-name {
+    margin-bottom: clamp(16px, 2svh, 22px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .couple-section .couple-name {
+    margin-bottom: clamp(20px, 2.5svh, 28px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .couple-section .couple-name {
+    margin-bottom: clamp(24px, 2.5svh, 32px);
+  }
+}
+
+@media (max-width: 767.98px) and (min-height: 800px) and (orientation: portrait) {
+  .couple-section .eyebrow {
+    font-size: clamp(27px, min(7.5vw, 3.8svh), 35px);
+  }
+
+  .couple-section .couple-role {
+    font-size: clamp(16px, min(4.8vw, 2.3svh), 20px);
+  }
+
+  .couple-section .couple-name {
+    font-size: clamp(26px, min(8.5vw, 4svh), 36px);
+  }
+
+  .couple-section .couple-family {
+    font-size: clamp(18px, min(5.6vw, 2.4svh), 23px);
+  }
+
+  .couple-section .couple-and {
+    font-size: clamp(20px, min(6.6vw, 2.8svh), 27px);
+  }
+
+  .couple-section .hashtag {
+    font-size: clamp(18px, min(6vw, 2.6svh), 24px);
+  }
+}
+
+@media (max-width: 767.98px) and (min-height: 800px) and (orientation: portrait) {
+  .cover-invitation {
+    font-size: clamp(20px, min(5vw, 2.5svh), 25px);
+    line-height: 1.6;
+  }
+
+  .cover-invitation .name-invitator {
+    font-size: clamp(27px, min(7vw, 3.3svh), 34px);
+  }
+}
+
+@media (max-width: 767.98px) and (min-height: 800px) and (orientation: portrait) {
+  .opening-section {
+    min-height: 0;
+    height: auto;
+    padding: clamp(24px, 3.5svh, 34px) 20px clamp(28px, 4svh, 38px);
+  }
+
+  .opening-section .event-panel {
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 767.98px) and (min-height: 800px) and (orientation: portrait) {
+  .couple-section .couple-name {
+    font-size: clamp(24px, min(7.8vw, 3.7svh), 33px);
+  }
+}
