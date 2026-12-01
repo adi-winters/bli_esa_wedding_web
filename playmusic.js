@@ -63,6 +63,17 @@
     button.tabIndex = isVisible ? 0 : -1;
   };
 
+  const resetMusicForWelcome = () => {
+    // Browsers can restore a page from the back/forward cache with media state intact.
+    playbackIntent += 1;
+    desiredPlaying = false;
+    invitationOpened = false;
+    audio.pause();
+    audio.currentTime = 0;
+    setPlaybackState(false);
+    setButtonVisible(false);
+  };
+
   const revealCoverText = () => {
     const coverTexts = [
       document.querySelector('.cover-content .eyebrow'),
@@ -91,6 +102,9 @@
   desiredPlaying = false;
   setPlaybackState(false);
   setButtonVisible(false);
+
+  // Also reset media if the browser restores this page instead of reloading it.
+  window.addEventListener('pageshow', resetMusicForWelcome);
 
   // Open invitation and start music only after an explicit button click.
   if (welcomeGate && openInvitationButton) {
